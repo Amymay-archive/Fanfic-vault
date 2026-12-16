@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FicVault — Lưu trữ & Review Fanfic</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Soft Pastel & Custom Wallpaper Themes */
+        body {
+            background-color: #faf7f2;
+            color: #334155;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        body.theme-cream {
+            background-color: #faf7f2;
+        }
+        body.theme-cream .bg-white {
+            background-color: #fffdf9 !important;
+        }
+        body.theme-cream .bg-slate-50,
+        body.theme-cream .bg-slate-50\/50,
+        body.theme-cream .bg-slate-50\/70,
+        body.theme-cream .bg-slate-50\/80 {
+            background-color: #f6f1e9 !important;
+        }
+        body.theme-cream .border-slate-200,
+        body.theme-cream .border-slate-200\/80 {
+            border-color: #ebe3d5 !important;
+        }
+
+        body.theme-rose {
+            background-color: #fdf6f8;
+        }
+        body.theme-rose .bg-white {
+            background-color: #fffbfc !important;
+        }
+        body.theme-rose .bg-slate-50,
+        body.theme-rose .bg-slate-50\/50,
+        body.theme-rose .bg-slate-50\/70,
+        body.theme-rose .bg-slate-50\/80 {
+            background-color: #faedf1 !important;
+        }
+        body.theme-rose .border-slate-200,
+        body.theme-rose .border-slate-200\/80 {
+            border-color: #f5dce4 !important;
+        }
+
+        body.theme-mint {
+            background-color: #f3f9f6;
+        }
+        body.theme-mint .bg-white {
+            background-color: #fafefc !important;
+        }
+        body.theme-mint .bg-slate-50,
+        body.theme-mint .bg-slate-50\/50,
+        body.theme-mint .bg-slate-50\/70,
+        body.theme-mint .bg-slate-50\/80 {
+            background-color: #e9f4ef !important;
+        }
+        body.theme-mint .border-slate-200,
+        body.theme-mint .border-slate-200\/80 {
+            border-color: #d6ebe2 !important;
+        }
+
+        body.theme-lavender {
+            background-color: #f6f4fb;
+        }
+        body.theme-lavender .bg-white {
+            background-color: #fcfbff !important;
+        }
+        body.theme-lavender .bg-slate-50,
+        body.theme-lavender .bg-slate-50\/50,
+        body.theme-lavender .bg-slate-50\/70,
+        body.theme-lavender .bg-slate-50\/80 {
+            background-color: #eeebf7 !important;
+        }
+        body.theme-lavender .border-slate-200,
+        body.theme-lavender .border-slate-200\/80 {
+            border-color: #e1daf2 !important;
+        }
+
+        body.theme-light {
+            background-color: #f8fafc;
+        }
+
+        /* Custom Image Wallpaper Overlay & Frosted Cards */
+        body.has-custom-bg::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 253, 250, var(--bg-overlay-opacity, 0.45));
+            backdrop-filter: blur(var(--bg-blur-px, 2px));
+            z-index: -1;
+            pointer-events: none;
+        }
+        body.has-custom-bg header {
+            background-color: rgba(255, 255, 255, 0.82) !important;
+            backdrop-filter: blur(14px) !important;
+        }
+        body.has-custom-bg .bg-white {
+            background-color: rgba(255, 255, 255, 0.86) !important;
+            backdrop-filter: blur(10px);
+        }
+        body.has-custom-bg .bg-slate-50,
+        body.has-custom-bg .bg-slate-50\/50,
+        body.has-custom-bg .bg-slate-50\/70,
+        body.has-custom-bg .bg-slate-50\/80 {
+            background-color: rgba(248, 250, 252, 0.82) !important;
+        }
+
+        /* Soft Dark Mode (Optional) */
+        body.theme-dark {
+            background-color: #161b26;
+            color: #e2e8f0;
+        }
+        body.theme-dark header {
+            background-color: rgba(22, 27, 38, 0.88) !important;
+            border-color: #262f40 !important;
+        }
+        body.theme-dark .bg-white {
+            background-color: #1f2636 !important;
+        }
+        body.theme-dark .bg-slate-50,
+        body.theme-dark .bg-slate-50\/50,
+        body.theme-dark .bg-slate-50\/70,
+        body.theme-dark .bg-slate-50\/80 {
+            background-color: #19202e !important;
+        }
+        body.theme-dark .bg-slate-100,
+        body.theme-dark .bg-slate-100\/90,
+        body.theme-dark .bg-slate-200\/70 {
+            background-color: #293245 !important;
+        }
+        body.theme-dark .border-slate-100,
+        body.theme-dark .border-slate-200,
+        body.theme-dark .border-slate-200\/60,
+        body.theme-dark .border-slate-200\/70,
+        body.theme-dark .border-slate-200\/80 {
+            border-color: #313c52 !important;
+        }
+        body.theme-dark .text-slate-900 { color: #f8fafc !important; }
+        body.theme-dark .text-slate-800 { color: #f1f5f9 !important; }
+        body.theme-dark .text-slate-700 { color: #cbd5e1 !important; }
+        body.theme-dark .text-slate-600,
+        body.theme-dark .text-slate-500 { color: #94a3b8 !important; }
+        body.theme-dark input,
+        body.theme-dark textarea,
+        body.theme-dark select { color: #f1f5f9 !important; }
+        body.theme-dark .bg-pink-50,
+        body.theme-dark .bg-pink-50\/60,
+        body.theme-dark .bg-pink-50\/70 { background-color: rgba(236, 72, 153, 0.16) !important; }
+        body.theme-dark .text-pink-700,
+        body.theme-dark .text-pink-800 { color: #f9a8d4 !important; }
+    </style>
+</head>
+<body class="theme-cream text-slate-800 font-sans antialiased selection:bg-pink-100 selection:text-pink-800 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 relative">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white shadow-sm">
+                    <i data-lucide="heart" class="w-5 h-5 fill-white/20"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-none">FicVault</h1>
+                    <p class="text-[11px] text-slate-500 font-medium mt-0.5 hidden sm:block">Kho lưu trữ & Review Fanfic</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons & Expandable Search -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
+                <!-- Expandable Search Bar -->
+                <div id="searchBarWrapper" class="relative flex items-center">
+                    <button type="button" id="searchToggleBtn" onclick="expandSearchBar()" title="Tìm kiếm" class="p-2.5 bg-slate-100/90 hover:bg-slate-200/80 text-slate-600 hover:text-pink-600 rounded-xl transition-all relative">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span id="searchActiveDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-pink-600"></span>
+                    </button>
+                    <div id="searchInputBox" class="hidden items-center w-64 sm:w-80 md:w-96 relative">
+                        <i data-lucide="search" class="w-4 h-4 text-pink-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="text" id="searchInput" placeholder="Tìm tên fanfic, couple, tác giả, nội dung..." 
+                            class="w-full pl-10 pr-8 py-2 bg-white border border-pink-500 ring-2 ring-pink-100 rounded-xl text-sm shadow-md outline-none transition-all">
+                        <button type="button" id="clearSearchBtn" onclick="clearSearchText(event)" title="Xóa từ khóa" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-700 rounded">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button onclick="switchMainSection('library')" id="navLibraryBtn" class="px-3 py-2 bg-pink-50 text-pink-700 rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="library" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Kho Fanfic</span>
+                </button>
+                <button onclick="switchMainSection('wheel')" id="navWheelBtn" title="Vòng quay Muốn đọc" class="p-2.5 text-slate-600 hover:text-pink-700 hover:bg-pink-50/70 rounded-xl text-sm font-semibold flex items-center gap-1 transition-colors relative">
+                    <i data-lucide="disc-3" class="w-4 h-4 text-amber-500"></i>
+                    <span id="wheelBadgeCount" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 text-amber-800 font-bold">0</span>
+                </button>
+                <div class="h-5 w-px bg-slate-200 mx-0.5 hidden md:block"></div>
+                <button onclick="openTagManagerModal()" title="Quản lý Couple, Thể loại & Trạng thái" class="p-2 sm:px-3 sm:py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    <span class="hidden xl:inline">Nhãn & Couple</span>
+                </button>
+                <button onclick="exportData()" title="Xuất dữ liệu dự phòng JSON" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                </button>
+                <button onclick="openStoryModal(null, 'bulk')" title="Thêm nhiều fanfic cùng lúc" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white rounded-xl text-sm font-semibold shadow-xs flex items-center gap-1.5 transition-all">
+                    <i data-lucide="list-plus" class="w-4 h-4"></i>
+                    <span class="hidden md:inline">Thêm hàng loạt</span>
+                </button>
+                <button onclick="openStoryModal(null, 'single')" class="px-3.5 py-2 bg-pink-600 hover:bg-pink-700 active:scale-[0.98] text-white rounded-xl text-sm font-semibold shadow-sm shadow-pink-200 flex items-center gap-1.5 transition-all">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>Thêm fanfic</span>
+                </button>
+                <!-- Three-dots Menu for Theme & Custom Wallpaper -->
+                <button onclick="openThemeModal()" title="Tùy chỉnh giao diện & Hình nền" class="p-2 text-slate-600 hover:text-pink-600 hover:bg-slate-100 rounded-xl transition-colors">
+                    <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content: Library Section -->
+    <main id="librarySection" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+
+        <!-- Stats Overview (Compact) -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 max-w-3xl" id="statsContainer">
+            <!-- Populated by JS -->
+        </section>
+
+        <!-- Filters & Controls -->
+        <section class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Status Tabs (Dynamic) -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="statusTabs">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Score Filter, Sort & View Toggle -->
+                <div class="flex items-center gap-2 ml-auto flex-wrap">
+                    <select id="minRatingSelect" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 outline-none focus:border-pink-500">
+                        <option value="0">⭐ Mọi mức điểm</option>
+                        <option value="9">★ Từ 9.0 trở lên</option>
+                        <option value="8">★ Từ 8.0 trở lên</option>
+                        <option value="7">★ Từ 7.0 trở lên</option>
+                        <option value="5">★ Từ 5.0 trở lên</option>
+                    </select>
+
+                    <select id="sortSelect" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 outline-none focus:border-pink-500">
+                        <option value="newest">Mới thêm gần đây</option>
+                        <option value="rating-desc">Điểm đánh giá cao nhất</option>
+                        <option value="title-asc">Tên fanfic (A - Z)</option>
+                    </select>
+
+                    <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/60">
+                        <button onclick="setView('grid')" id="btnViewGrid" class="p-1.5 rounded-lg bg-white text-pink-600 shadow-xs transition-all" title="Dạng thẻ">
+                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="setView('table')" id="btnViewTable" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all" title="Dạng bảng">
+                            <i data-lucide="table-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <button onclick="toggleBulkSelectMode()" id="btnToggleBulkSelect" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all" title="Chọn nhiều fanfic">
+                        <i data-lucide="check-square" class="w-3.5 h-3.5 text-pink-600"></i>
+                        <span>Chọn nhiều</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Couple Filter Bar -->
+            <div class="flex flex-col gap-2 pt-3 border-t border-slate-100">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-pink-600 uppercase tracking-wider flex items-center gap-1">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 fill-pink-500"></i> Lọc Couple:
+                    </span>
+                    <div id="activeFilterSummary" class="flex items-center gap-2"></div>
+                </div>
+                <div class="flex items-center gap-1.5 flex-wrap" id="coupleFilterContainer">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Multi-Select Genre Tags Filter -->
+            <div class="flex flex-col gap-2 pt-3 border-t border-slate-100">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                        <i data-lucide="filter" class="w-3.5 h-3.5 text-pink-500"></i> Lọc thể loại:
+                    </span>
+                    <div class="inline-flex bg-slate-100 p-0.5 rounded-lg text-[11px] font-medium">
+                        <button onclick="setFilterMode('AND')" id="btnModeAnd" class="px-2 py-0.5 rounded-md bg-white text-pink-700 shadow-2xs transition-all">Khớp tất cả (VÀ)</button>
+                        <button onclick="setFilterMode('OR')" id="btnModeOr" class="px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-800 transition-all">Bất kỳ (HOẶC)</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 flex-wrap" id="genreFilterContainer">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Fanfics Display Area -->
+        <section id="storiesContainer">
+            <!-- Grid or Table rendered here -->
+        </section>
+
+    </main>
+
+    <!-- Main Content: Wheel Section (Linked to "Muốn đọc") -->
+    <section id="wheelSection" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left / Center: Interactive Wheel Canvas -->
+            <div class="lg:col-span-7 bg-gradient-to-br from-pink-50/90 via-white to-purple-50/90 rounded-3xl border border-slate-200/80 shadow-sm p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
+                <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-4 z-10">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-pink-500"></i>
+                            Vòng Quay Chọn Fanfic "Muốn Đọc"
+                        </h2>
+                        <p class="text-xs text-slate-500">Đồng bộ từ mục <b>Muốn đọc</b> — Nhấp vòng quay hoặc nhấn <b>Ctrl + Enter</b></p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="shuffleWheelItems()" class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition-all">
+                            <i data-lucide="shuffle" class="w-3.5 h-3.5 text-pink-600"></i> Xáo trộn
+                        </button>
+                        <button onclick="spinWheel()" class="px-4 py-1.5 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all">
+                            <i data-lucide="play" class="w-3.5 h-3.5"></i> Quay ngay
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Responsive Square Canvas Wrapper -->
+                <div id="wheelCanvasWrapper" class="w-full max-w-[460px] aspect-square relative flex items-center justify-center my-2 select-none">
+                    <canvas id="wheelCanvas" class="w-full h-full cursor-pointer rounded-full"></canvas>
+                </div>
+            </div>
+
+            <!-- Right Panel: Synced "Muốn đọc" List & Quick Add -->
+            <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                        <h3 class="text-sm font-bold text-slate-900">Danh sách Muốn đọc (<span id="wheelListCountBadge">0</span>)</h3>
+                    </div>
+                    <select id="wheelCoupleFilter" onchange="syncWheelFromWantToRead()" class="px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-700 outline-none focus:border-pink-500 max-w-[170px]">
+                        <option value="ALL">Tất cả Couple</option>
+                    </select>
+                </div>
+
+                <!-- Quick Add Directly to Muốn đọc & Wheel -->
+                <div class="bg-slate-50/80 p-3 rounded-2xl border border-slate-200/70 space-y-2">
+                    <label class="block text-[11px] font-bold text-slate-600 uppercase tracking-wider">Thêm nhanh vào Muốn đọc & Vòng quay (1 fic / dòng)</label>
+                    <div class="flex gap-2">
+                        <textarea id="wheelQuickAddInput" rows="2" placeholder="Nhập mỗi dòng 1 tên fic..." class="flex-1 px-3 py-2 bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-xs outline-none resize-none"></textarea>
+                        <button onclick="quickAddFromWheelPanel()" class="px-3.5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-semibold shrink-0 self-end transition-colors">
+                            + Đưa lên vòng quay
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Checklist of Want-to-read Stories -->
+                <div id="wheelItemsChecklist" class="max-h-[340px] overflow-y-auto space-y-1.5 pr-1">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Winner Announcement Modal (Wheel Result) -->
+    <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden text-center p-6 sm:p-8 space-y-5 relative">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 text-white flex items-center justify-center mx-auto shadow-lg shadow-pink-200">
+                <i data-lucide="heart" class="w-8 h-8 fill-white/30"></i>
+            </div>
+            <div class="space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-widest text-pink-600">🎉 Kết quả vòng quay</span>
+                <h3 id="winnerStoryTitle" class="text-2xl font-extrabold text-slate-900 leading-snug">Tên fanfic</h3>
+                <div id="winnerStoryMeta" class="flex flex-wrap justify-center gap-1.5 pt-1"></div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                <button onclick="closeWinnerModal()" class="flex-1 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors">Đóng & Giữ nguyên</button>
+                <button id="btnStartReadingWinner" class="flex-1 px-4 py-2.5 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-semibold shadow-sm transition-colors">Chuyển sang Đang đọc</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add / Edit Fanfic (Single & Bulk Tabs) -->
+    <div id="storyModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 gap-3 flex-wrap">
+                <div class="flex items-center gap-3">
+                    <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Thêm fanfic</h3>
+                    <!-- Mode Switcher (Hidden when editing an existing story) -->
+                    <div id="addModeSwitch" class="inline-flex bg-slate-200/70 p-0.5 rounded-xl text-xs font-semibold">
+                        <button type="button" id="tabSingleMode" onclick="switchAddMode('single')" class="px-3 py-1 rounded-lg bg-white text-pink-700 shadow-2xs transition-all">Từng fic</button>
+                        <button type="button" id="tabBulkMode" onclick="switchAddMode('bulk')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-all">Thêm hàng loạt</button>
+                    </div>
+                </div>
+                <button onclick="closeStoryModal()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <!-- Single Fanfic Form -->
+            <form id="storyForm" class="p-6 overflow-y-auto space-y-4 flex-1">
+                <input type="hidden" id="storyId">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Link Đọc at Top (Auto Translate & Fetch Original Name) -->
+                    <div class="sm:col-span-2 bg-pink-50/60 p-3.5 rounded-xl border border-pink-200/70">
+                        <label class="block text-xs font-bold text-pink-700 uppercase tracking-wider mb-1.5 flex items-center justify-between gap-2">
+                            <span>Link đọc (Dán link để tự động dịch tên tiếng Việt & lấy tên gốc)</span>
+                            <span id="linkFetchStatus" class="text-[11px] font-medium text-pink-600 normal-case"></span>
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="url" id="inputLink" oninput="handleLinkAutoDetect()" onpaste="setTimeout(handleLinkAutoDetect, 50)" placeholder="https://archiveofourown.org/works/..." class="flex-1 px-3.5 py-2 bg-white border border-pink-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
+                            <button type="button" onclick="fetchTitleFromLink(true)" class="px-3.5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-semibold shrink-0 flex items-center gap-1.5 shadow-2xs transition-colors">
+                                <i data-lucide="languages" class="w-3.5 h-3.5"></i> Lấy & Dịch tên
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tên fanfic (Tiếng Việt) *</label>
+                        <input type="text" id="inputTitle" required placeholder="Tên tiếng Việt (tự dịch từ link)..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tên gốc của fic</label>
+                        <input type="text" id="inputOriginalTitle" placeholder="Tên gốc tiếng Anh / Trung / Hàn / Nhật..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
+                    </div>
+
+                    <!-- Dedicated Couple Input with Custom Dropdown -->
+                    <div class="relative" id="coupleDropdownWrapper">
+                        <label class="block text-xs font-bold text-pink-600 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                            <i data-lucide="heart" class="w-3.5 h-3.5 fill-pink-500"></i> Couple
+                        </label>
+                        <div class="relative">
+                            <input type="text" id="inputCouple" autocomplete="off" placeholder="Nhập hoặc chọn couple..." 
+                                onfocus="openCoupleDropdown()" oninput="filterCoupleDropdown()"
+                                class="w-full pl-3.5 pr-9 py-2.5 bg-pink-50/40 focus:bg-white border border-pink-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
+                            <button type="button" onclick="toggleCoupleDropdown(event)" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-pink-400 hover:text-pink-700">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div id="customCoupleDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-xl shadow-lg z-30 max-h-48 overflow-y-auto py-1">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tác giả</label>
+                        <input type="text" id="inputAuthor" placeholder="Tên tác giả / artist..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
+                    </div>
+
+                    <div class="relative" id="statusDropdownWrapper">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Trạng thái</label>
+                        <div class="relative">
+                            <input type="text" id="inputStatus" autocomplete="off" placeholder="Chọn hoặc gõ mới..." 
+                                onfocus="openStatusDropdown()" oninput="filterStatusDropdown()"
+                                class="w-full pl-3.5 pr-9 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
+                            <button type="button" onclick="toggleStatusDropdown(event)" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div id="customStatusDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-xl shadow-lg z-30 max-h-48 overflow-y-auto py-1">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Điểm đánh giá</label>
+                        <input type="number" id="inputRating" step="0.05" min="0" max="10" placeholder="VD: 9.0" class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
+                    </div>
+                </div>
+
+                <!-- Genre Tags Input -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Thể loại</label>
+                    <div class="p-2.5 bg-slate-50 focus-within:bg-white border border-slate-200 focus-within:border-pink-500 rounded-xl transition-all">
+                        <div id="selectedFormGenres" class="flex flex-wrap gap-1.5 mb-2"></div>
+                        <input type="text" id="genreTagInput" placeholder="Nhập thể loại rồi nhấn Enter..." class="w-full bg-transparent text-sm outline-none">
+                    </div>
+                    <div id="quickGenreSuggestions" class="flex flex-wrap gap-1.5 mt-2">
+                        <!-- Quick add pills -->
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Nội dung</label>
+                    <textarea id="inputReview" rows="3" placeholder="Tóm tắt nội dung hoặc cảm nhận chung..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all resize-y"></textarea>
+                </div>
+
+                <!-- Pros & Cons Inputs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                            <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i> Điểm tốt
+                        </label>
+                        <textarea id="inputPros" rows="3" placeholder="Nhập điểm tốt..." class="w-full px-3.5 py-2.5 bg-emerald-50/40 focus:bg-white border border-emerald-200/80 focus:border-emerald-500 rounded-xl text-sm outline-none transition-all resize-y"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-rose-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                            <i data-lucide="thumbs-down" class="w-3.5 h-3.5"></i> Điểm xấu
+                        </label>
+                        <textarea id="inputCons" rows="3" placeholder="Nhập điểm xấu..." class="w-full px-3.5 py-2.5 bg-rose-50/40 focus:bg-white border border-rose-200/80 focus:border-rose-500 rounded-xl text-sm outline-none transition-all resize-y"></textarea>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Bulk Add Fanfics Panel -->
+            <div id="bulkAddPanel" class="hidden p-6 overflow-y-auto space-y-4 flex-1">
+                <div class="bg-emerald-50/80 border border-emerald-200/70 rounded-xl p-3.5 text-xs text-emerald-900 space-y-1">
+                    <p class="font-bold flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i> Nhập nhiều fanfic cùng lúc (1 fic = 1 hàng):</p>
+                    <ul class="list-disc list-inside text-emerald-800 space-y-0.5">
+                        <li>Dán danh sách tên fanfic (mỗi dòng 1 bộ) &rarr; tự động vào mục <b>Muốn đọc</b> và hiện trên <b>Vòng quay</b>.</li>
+                        <li>Có thể kèm thông tin theo mẫu: <code class="bg-white/80 px-1 rounded">Tên fic | Couple | Thể loại 1, Thể loại 2 | Điểm | Nội dung</code></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Danh sách fanfic *</label>
+                    <textarea id="bulkStoriesTextarea" rows="7" placeholder="Mỗi dòng nhập 1 tên fanfic..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all resize-y font-sans"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-pink-600 uppercase tracking-wider mb-1.5">Couple chung</label>
+                        <input type="text" id="bulkSharedCouple" placeholder="Tên couple..." class="w-full px-3 py-2 bg-pink-50/40 focus:bg-white border border-pink-200 focus:border-pink-500 rounded-xl text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Trạng thái mặc định</label>
+                        <select id="bulkDefaultStatus" class="w-full px-3 py-2 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Thể loại chung</label>
+                        <input type="text" id="bulkSharedGenres" placeholder="Cách nhau dấu phẩy..." class="w-full px-3 py-2 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-end gap-2.5">
+                <button type="button" onclick="closeStoryModal()" class="px-4 py-2 text-slate-600 hover:bg-slate-200/70 rounded-xl text-sm font-medium transition-colors">Hủy</button>
+                <button type="submit" id="btnSubmitSingle" form="storyForm" class="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-sm font-semibold shadow-sm transition-all">Lưu fanfic</button>
+                <button type="button" id="btnSubmitBulk" onclick="saveBulkStories()" class="hidden px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold shadow-sm transition-all">Thêm tất cả vào danh sách</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Fanfic Detail & Full Review Reader -->
+    <div id="detailModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden" id="detailModalContent">
+            <!-- Populated by JS -->
+        </div>
+    </div>
+
+    <!-- Modal: Manage Couple, Custom Statuses & Genres -->
+    <div id="tagManagerModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 text-pink-600"></i>
+                    Quản lý Couple, Trạng thái & Thể loại
+                </h3>
+                <button onclick="closeTagManagerModal()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 flex-1">
+                <!-- Custom Couples Section -->
+                <div class="space-y-2.5">
+                    <h4 class="text-xs font-bold text-pink-600 uppercase tracking-wider flex items-center gap-1">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 fill-pink-500"></i> Couple
+                    </h4>
+                    <div class="flex gap-2">
+                        <input type="text" id="newCustomCoupleInput" placeholder="Tên couple..." class="flex-1 px-3.5 py-2 bg-pink-50/40 focus:bg-white border border-pink-200 focus:border-pink-500 rounded-xl text-sm outline-none">
+                        <button type="button" onclick="addCustomCoupleFromManager()" class="px-4 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-semibold shrink-0">+ Thêm</button>
+                    </div>
+                    <div id="managerCouplesList" class="flex flex-wrap gap-1.5 pt-1"></div>
+                </div>
+
+                <!-- Custom Statuses Section -->
+                <div class="space-y-2.5 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Trạng thái</h4>
+                    <div class="flex gap-2">
+                        <input type="text" id="newCustomStatusInput" placeholder="Tên trạng thái mới..." class="flex-1 px-3.5 py-2 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none">
+                        <button type="button" onclick="addCustomStatusFromManager()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shrink-0">+ Thêm</button>
+                    </div>
+                    <div id="managerStatusesList" class="flex flex-wrap gap-2 pt-1"></div>
+                </div>
+
+                <!-- Custom Genres Section -->
+                <div class="space-y-2.5 pt-4 border-t border-slate-100">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Thể loại</h4>
+                    <div class="flex gap-2">
+                        <input type="text" id="newCustomGenreInput" placeholder="Tên thể loại mới..." class="flex-1 px-3.5 py-2 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none">
+                        <button type="button" onclick="addCustomGenreFromManager()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold shrink-0">+ Thêm</button>
+                    </div>
+                    <div id="managerGenresList" class="flex flex-wrap gap-1.5 pt-1 max-h-40 overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/50 flex justify-end">
+                <button onclick="closeTagManagerModal()" class="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-semibold">Hoàn tất</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toastMessage">Đã lưu thành công!</span>
+        </div>
+    </div>
+
+    <!-- Floating Bulk Action Bar -->
+    <div id="bulkActionBar" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden items-center gap-3 bg-slate-900/95 backdrop-blur-md text-white px-4 sm:px-5 py-3 rounded-2xl shadow-2xl border border-slate-700/80 max-w-[95vw] flex-wrap justify-center">
+        <div class="flex items-center gap-2 pr-2 border-r border-slate-700">
+            <span class="px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-xs font-bold" id="selectedCountBadge">0</span>
+            <span class="text-xs font-semibold text-slate-200 whitespace-nowrap">fanfic đang chọn</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+            <button onclick="selectAllFilteredStories()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-medium text-slate-200 transition-colors whitespace-nowrap">
+                Chọn tất cả đang lọc
+            </button>
+            <button onclick="clearBulkSelection()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-medium text-slate-300 transition-colors whitespace-nowrap">
+                Bỏ chọn
+            </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+            <select id="bulkMoveStatusSelect" class="px-2.5 py-1.5 bg-slate-800 border border-slate-600 rounded-xl text-xs font-medium text-white outline-none focus:border-pink-400">
+                <!-- Populated dynamically -->
+            </select>
+            <button onclick="bulkChangeStatus()" class="px-3 py-1.5 bg-pink-600 hover:bg-pink-500 rounded-xl text-xs font-semibold text-white transition-colors whitespace-nowrap flex items-center gap-1">
+                <i data-lucide="folder-sync" class="w-3.5 h-3.5"></i> Chuyển mục
+            </button>
+        </div>
+        <button onclick="openBulkDeleteConfirmModal()" class="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 rounded-xl text-xs font-semibold text-white transition-colors whitespace-nowrap flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa đã chọn
+        </button>
+    </div>
+
+    <!-- Custom Confirm Modal for Bulk Delete -->
+    <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="text-base font-bold text-slate-900">Xác nhận xóa hàng loạt?</h3>
+                <p id="confirmDeleteMessage" class="text-xs text-slate-500 mt-1">Bạn có chắc muốn xóa các fanfic đã chọn khỏi kho lưu trữ?</p>
+            </div>
+            <div class="flex gap-2.5 pt-1">
+                <button onclick="closeBulkDeleteConfirmModal()" class="flex-1 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors">Hủy bỏ</button>
+                <button onclick="executeBulkDelete()" class="flex-1 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold shadow-sm transition-colors">Xóa vĩnh viễn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Theme & Custom Wallpaper Settings -->
+    <div id="themeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
+                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="palette" class="w-5 h-5 text-pink-600"></i>
+                    Giao diện & Hình nền
+                </h3>
+                <button onclick="closeThemeModal()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <!-- Preset Soft Themes -->
+                <div class="space-y-2.5">
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Màu nền nhẹ nhàng</label>
+                    <div class="grid grid-cols-2 gap-2.5" id="themePresetsGrid">
+                        <button type="button" onclick="selectPresetTheme('cream')" data-theme-btn="cream" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-pink-400 text-left transition-all">
+                            <span class="w-6 h-6 rounded-lg border border-amber-200 shrink-0" style="background:#faf7f2"></span>
+                            <span class="text-xs font-semibold text-slate-800">Kem ấm (Mặc định)</span>
+                        </button>
+                        <button type="button" onclick="selectPresetTheme('rose')" data-theme-btn="rose" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-pink-400 text-left transition-all">
+                            <span class="w-6 h-6 rounded-lg border border-pink-200 shrink-0" style="background:#fdf6f8"></span>
+                            <span class="text-xs font-semibold text-slate-800">Hồng phấn nhẹ</span>
+                        </button>
+                        <button type="button" onclick="selectPresetTheme('mint')" data-theme-btn="mint" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-pink-400 text-left transition-all">
+                            <span class="w-6 h-6 rounded-lg border border-emerald-200 shrink-0" style="background:#f3f9f6"></span>
+                            <span class="text-xs font-semibold text-slate-800">Xanh bạc hà</span>
+                        </button>
+                        <button type="button" onclick="selectPresetTheme('lavender')" data-theme-btn="lavender" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-pink-400 text-left transition-all">
+                            <span class="w-6 h-6 rounded-lg border border-purple-200 shrink-0" style="background:#f6f4fb"></span>
+                            <span class="text-xs font-semibold text-slate-800">Tím oải hương</span>
+                        </button>
+                        <button type="button" onclick="selectPresetTheme('light')" data-theme-btn="light" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-pink-400 text-left transition-all">
+                            <span class="w-6 h-6 rounded-lg border border-slate-200 shrink-0" style="background:#f8fafc"></span>
+                            <span class="text-xs font-semibold text-slate-800">Sáng tinh khôi</span>
+                        </button>
+                        <button type="button" onclick="selectPresetTheme('dark')" data-theme-btn="dark" class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-pink-400 text-left transition-all">
+                            <span class="w-6 h-6 rounded-lg border border-slate-600 shrink-0" style="background:#161b26"></span>
+                            <span class="text-xs font-semibold text-slate-800">Tối dịu mắt</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Upload Wallpaper from Computer -->
+                <div class="space-y-3 pt-4 border-t border-slate-100">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Ảnh nền từ máy tính</label>
+                        <button type="button" id="btnRemoveCustomBg" onclick="removeCustomWallpaper()" class="hidden text-xs font-semibold text-rose-600 hover:underline">Gỡ ảnh nền</button>
+                    </div>
+
+                    <label class="border-2 border-dashed border-slate-300 hover:border-pink-500 rounded-2xl p-4 flex items-center justify-center gap-3 cursor-pointer transition-colors bg-slate-50/60 hover:bg-pink-50/40">
+                        <i data-lucide="image-plus" class="w-6 h-6 text-pink-600 shrink-0"></i>
+                        <div class="text-left">
+                            <p class="text-xs font-bold text-slate-800">Chọn ảnh từ máy tính làm hình nền</p>
+                            <p class="text-[11px] text-slate-500">Hỗ trợ JPG, PNG, WEBP</p>
+                        </div>
+                        <input type="file" id="bgImageFileInput" accept="image/*" class="hidden" onchange="handleWallpaperUpload(event)">
+                    </label>
+
+                    <!-- Overlay & Blur Controls when Custom Image is active -->
+                    <div id="wallpaperAdjustControls" class="hidden space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                        <div>
+                            <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                                <span>Độ phủ sáng (giúp dễ đọc chữ)</span>
+                                <span id="overlayOpacityLabel">45%</span>
+                            </div>
+                            <input type="range" id="bgOverlayRange" min="0" max="85" value="45" oninput="updateWallpaperAdjustments()" class="w-full accent-pink-600">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                                <span>Độ làm mờ ảnh nền</span>
+                                <span id="bgBlurLabel">2px</span>
+                            </div>
+                            <input type="range" id="bgBlurRange" min="0" max="16" value="2" oninput="updateWallpaperAdjustments()" class="w-full accent-pink-600">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/60 flex justify-end">
+                <button type="button" onclick="closeThemeModal()" class="px-5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-semibold">Xong</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- STATE MANAGEMENT ---
+        const DEFAULT_STATUSES = ['Đang đọc', 'Đã hoàn thành', 'Muốn đọc', 'Tạm drop'];
+        const DEFAULT_GENRES_PRESET = ['AU', 'Angst', 'Fluff', 'Hurt/Comfort', 'Slow Burn', 'Canon Divergence', 'Oneshot', 'Longfic', 'ABO', 'OOC', 'HE', 'SE'];
+
+        let stories = [];
+        let customStatuses = [...DEFAULT_STATUSES];
+        let customGenres = [...DEFAULT_GENRES_PRESET];
+        let customCouples = [];
+
+        let currentView = 'grid';
+        let activeMainSection = 'library';
+        let selectedStatus = 'Tất cả';
+        let selectedCouple = 'Tất cả';
+        let selectedGenres = [];
+        let filterMode = 'AND';
+        let minRatingFilter = 0;
+        let searchQuery = '';
+        let sortBy = 'newest';
+        let formGenres = [];
+
+        // Bulk selection state
+        let isBulkSelectMode = false;
+        let selectedStoryIds = new Set();
+
+        // Wheel State
+        let wheelItems = [];
+        let excludedWheelIds = new Set();
+        let wheelAngle = 0;
+        let isSpinning = false;
+        let lastTickIndex = -1;
+        let currentWinnerStory = null;
+
+        const WHEEL_SLICE_COLORS = [
+            '#F472B6',
+            '#60A5FA',
+            '#34D399',
+            '#FBBF24',
+            '#A78BFA',
+            '#FB7185',
+            '#38BDF8',
+            '#F97316'
+        ];
+
+        const TAG_COLORS = [
+            'bg-pink-50 text-pink-700 border-pink-200/70',
+            'bg-purple-50 text-purple-700 border-purple-200/70',
+            'bg-sky-50 text-sky-700 border-sky-200/70',
+            'bg-emerald-50 text-emerald-700 border-emerald-200/70',
+            'bg-amber-50 text-amber-800 border-amber-200/70',
+            'bg-rose-50 text-rose-700 border-rose-200/70',
+            'bg-indigo-50 text-indigo-700 border-indigo-200/70',
+            'bg-teal-50 text-teal-700 border-teal-200/70'
+        ];
+
+        const COVER_GRADIENTS = [
+            'from-pink-500 via-rose-500 to-purple-600',
+            'from-fuchsia-600 via-pink-500 to-orange-400',
+            'from-indigo-500 via-purple-500 to-pink-500',
+            'from-rose-500 via-red-500 to-amber-500',
+            'from-violet-600 via-indigo-500 to-sky-500',
+            'from-teal-500 via-emerald-500 to-cyan-600'
+        ];
+
+        // --- THEME & CUSTOM WALLPAPER MANAGEMENT ---
+        const THEME_CLASSES = ['theme-cream', 'theme-rose', 'theme-mint', 'theme-lavender', 'theme-light', 'theme-dark'];
+
+        function applySavedTheme() {
+            const savedTheme = localStorage.getItem('fanfic_vault_theme') || 'cream';
+            const savedBgImg = localStorage.getItem('fanfic_vault_bg_image') || '';
+            const savedOpacity = localStorage.getItem('fanfic_vault_bg_opacity') || '45';
+            const savedBlur = localStorage.getItem('fanfic_vault_bg_blur') || '2';
+
+            THEME_CLASSES.forEach(cls => document.body.classList.remove(cls));
+
+            if (savedBgImg) {
+                document.body.style.backgroundImage = `url("${savedBgImg}")`;
+                document.body.classList.add('has-custom-bg');
+                document.body.style.setProperty('--bg-overlay-opacity', (parseInt(savedOpacity, 10) / 100).toFixed(2));
+                document.body.style.setProperty('--bg-blur-px', `${savedBlur}px`);
+            } else {
+                document.body.style.backgroundImage = '';
+                document.body.classList.remove('has-custom-bg');
+                document.body.classList.add('theme-' + savedTheme);
+            }
+        }
+
+        function openThemeModal() {
+            const savedTheme = localStorage.getItem('fanfic_vault_theme') || 'cream';
+            const savedBgImg = localStorage.getItem('fanfic_vault_bg_image') || '';
+            const savedOpacity = localStorage.getItem('fanfic_vault_bg_opacity') || '45';
+            const savedBlur = localStorage.getItem('fanfic_vault_bg_blur') || '2';
+
+            document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+                const isSelected = !savedBgImg && btn.getAttribute('data-theme-btn') === savedTheme;
+                btn.classList.toggle('ring-2', isSelected);
+                btn.classList.toggle('ring-pink-400', isSelected);
+                btn.classList.toggle('border-pink-500', isSelected);
+            });
+
+            const removeBtn = document.getElementById('btnRemoveCustomBg');
+            const adjustBox = document.getElementById('wallpaperAdjustControls');
+            if (savedBgImg) {
+                removeBtn.classList.remove('hidden');
+                adjustBox.classList.remove('hidden');
+                document.getElementById('bgOverlayRange').value = savedOpacity;
+                document.getElementById('bgBlurRange').value = savedBlur;
+                document.getElementById('overlayOpacityLabel').textContent = savedOpacity + '%';
+                document.getElementById('bgBlurLabel').textContent = savedBlur + 'px';
+            } else {
+                removeBtn.classList.add('hidden');
+                adjustBox.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('themeModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeThemeModal() {
+            const modal = document.getElementById('themeModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function selectPresetTheme(themeName) {
+            localStorage.removeItem('fanfic_vault_bg_image');
+            localStorage.setItem('fanfic_vault_theme', themeName);
+            applySavedTheme();
+            openThemeModal();
+            showToast('Đã đổi màu giao diện!');
+        }
+
+        function handleWallpaperUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxDim = 1920;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                        else { w = Math.round(w * maxDim / h); h = maxDim; }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+                    try {
+                        localStorage.setItem('fanfic_vault_bg_image', dataUrl);
+                        applySavedTheme();
+                        openThemeModal();
+                        showToast('Đã đặt ảnh nền từ máy tính!');
+                    } catch (err) {
+                        showToast('Ảnh quá lớn, vui lòng chọn ảnh nhẹ hơn!');
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function updateWallpaperAdjustments() {
+            const opacityVal = document.getElementById('bgOverlayRange').value;
+            const blurVal = document.getElementById('bgBlurRange').value;
+            document.getElementById('overlayOpacityLabel').textContent = opacityVal + '%';
+            document.getElementById('bgBlurLabel').textContent = blurVal + 'px';
+            localStorage.setItem('fanfic_vault_bg_opacity', opacityVal);
+            localStorage.setItem('fanfic_vault_bg_blur', blurVal);
+            applySavedTheme();
+        }
+
+        function removeCustomWallpaper() {
+            localStorage.removeItem('fanfic_vault_bg_image');
+            applySavedTheme();
+            openThemeModal();
+            showToast('Đã gỡ ảnh nền tùy chỉnh!');
+        }
+
+        // --- INITIALIZATION ---
+        function init() {
+            applySavedTheme();
+            const saved = localStorage.getItem('fanfic_vault_data_v1');
+            if (saved) {
+                try {
+                    stories = JSON.parse(saved);
+                } catch (e) {
+                    stories = [];
+                }
+            } else {
+                stories = [];
+                saveToStorage();
+            }
+
+            try {
+                const savedStatuses = JSON.parse(localStorage.getItem('fanfic_vault_statuses_v1'));
+                if (Array.isArray(savedStatuses) && savedStatuses.length) customStatuses = savedStatuses;
+            } catch (e) {}
+
+            try {
+                const savedGenres = JSON.parse(localStorage.getItem('fanfic_vault_genres_v1'));
+                if (Array.isArray(savedGenres) && savedGenres.length) customGenres = savedGenres;
+            } catch (e) {}
+
+            try {
+                const savedCouples = JSON.parse(localStorage.getItem('fanfic_vault_couples_v1'));
+                if (Array.isArray(savedCouples)) customCouples = savedCouples;
+            } catch (e) {}
+
+            syncMetadataFromStories();
+            setupEventListeners();
+            renderAll();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem('fanfic_vault_data_v1', JSON.stringify(stories));
+            localStorage.setItem('fanfic_vault_statuses_v1', JSON.stringify(customStatuses));
+            localStorage.setItem('fanfic_vault_genres_v1', JSON.stringify(customGenres));
+            localStorage.setItem('fanfic_vault_couples_v1', JSON.stringify(customCouples));
+        }
+
+        function syncMetadataFromStories() {
+            stories.forEach(s => {
+                if (s.status && !customStatuses.some(st => st.toLowerCase() === s.status.toLowerCase())) {
+                    customStatuses.push(s.status);
+                }
+                if (s.couple && !customCouples.some(c => c.toLowerCase() === s.couple.toLowerCase())) {
+                    customCouples.push(s.couple.trim());
+                }
+                if (Array.isArray(s.genres)) {
+                    s.genres.forEach(g => {
+                        const clean = g.trim();
+                        if (clean && !customGenres.some(cg => cg.toLowerCase() === clean.toLowerCase())) {
+                            customGenres.push(clean);
+                        }
+                    });
+                }
+            });
+        }
+
+        // --- HELPERS ---
+        function getGenreColorClass(genre) {
+            let hash = 0;
+            for (let i = 0; i < genre.length; i++) {
+                hash = genre.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return TAG_COLORS[Math.abs(hash) % TAG_COLORS.length];
+        }
+
+        function getGradientClass(title) {
+            let hash = 0;
+            for (let i = 0; i < (title || 'A').length; i++) {
+                hash = title.charCodeAt(i) + ((hash << 5) - hash);
+            }
+            return COVER_GRADIENTS[Math.abs(hash) % COVER_GRADIENTS.length];
+        }
+
+        function renderScoreBadge(rating) {
+            const val = parseFloat(rating);
+            if (!val || isNaN(val)) return '<span class="text-xs text-slate-400">Chưa chấm</span>';
+            let color = 'text-amber-600 bg-amber-50 border-amber-200/70';
+            if (val >= 8.5) color = 'text-emerald-700 bg-emerald-50 border-emerald-200/70';
+            else if (val < 6) color = 'text-rose-700 bg-rose-50 border-rose-200/70';
+            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold border ${color}">★ ${val}/10</span>`;
+        }
+
+        function getStatusBadge(status) {
+            if (!status) return '';
+            switch (status) {
+                case 'Đã hoàn thành':
+                    return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100/90 text-emerald-800">✅ Đã hoàn thành</span>';
+                case 'Đang đọc':
+                    return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100/90 text-blue-800">📖 Đang đọc</span>';
+                case 'Muốn đọc':
+                    return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100/90 text-amber-800">🔖 Muốn đọc</span>';
+                case 'Tạm drop':
+                    return '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200/90 text-slate-700">⏸️ Tạm drop</span>';
+                default:
+                    const colorClass = getGenreColorClass(status);
+                    return `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${colorClass}">📌 ${escapeHtml(status)}</span>`;
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function escapeAttr(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/'/g, '&#39;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function getAllUniqueCouples() {
+            const map = new Map();
+            customCouples.forEach(c => {
+                if (c && c.trim()) map.set(c.trim().toLowerCase(), c.trim());
+            });
+            stories.forEach(s => {
+                if (s.couple && s.couple.trim() && !map.has(s.couple.trim().toLowerCase())) {
+                    map.set(s.couple.trim().toLowerCase(), s.couple.trim());
+                }
+            });
+            return Array.from(map.values());
+        }
+
+        function getAllUniqueStatuses() {
+            const map = new Map();
+            customStatuses.forEach(st => {
+                if (st && st.trim()) map.set(st.trim().toLowerCase(), st.trim());
+            });
+            stories.forEach(s => {
+                if (s.status && s.status.trim() && !map.has(s.status.trim().toLowerCase())) {
+                    map.set(s.status.trim().toLowerCase(), s.status.trim());
+                }
+            });
+            return Array.from(map.values());
+        }
+
+        function getAllUniqueGenres() {
+            const map = new Map();
+            customGenres.forEach(g => {
+                if (g && g.trim()) map.set(g.trim().toLowerCase(), g.trim());
+            });
+            stories.forEach(s => {
+                (s.genres || []).forEach(g => {
+                    if (g && g.trim() && !map.has(g.trim().toLowerCase())) {
+                        map.set(g.trim().toLowerCase(), g.trim());
+                    }
+                });
+            });
+            return Array.from(map.values());
+        }
+
+        // --- EXPANDABLE SEARCH BAR ---
+        function expandSearchBar() {
+            const toggleBtn = document.getElementById('searchToggleBtn');
+            const inputBox = document.getElementById('searchInputBox');
+            const input = document.getElementById('searchInput');
+            if (!toggleBtn || !inputBox || !input) return;
+
+            toggleBtn.classList.add('hidden');
+            inputBox.classList.remove('hidden');
+            inputBox.classList.add('flex');
+            updateSearchClearBtn();
+            setTimeout(() => input.focus(), 10);
+        }
+
+        function collapseSearchBar() {
+            const toggleBtn = document.getElementById('searchToggleBtn');
+            const inputBox = document.getElementById('searchInputBox');
+            const dot = document.getElementById('searchActiveDot');
+            if (!toggleBtn || !inputBox) return;
+
+            inputBox.classList.add('hidden');
+            inputBox.classList.remove('flex');
+            toggleBtn.classList.remove('hidden');
+
+            if (dot) {
+                if (searchQuery && searchQuery.trim() !== '') {
+                    dot.classList.remove('hidden');
+                    toggleBtn.classList.add('ring-2', 'ring-pink-200', 'text-pink-600', 'bg-pink-50');
+                } else {
+                    dot.classList.add('hidden');
+                    toggleBtn.classList.remove('ring-2', 'ring-pink-200', 'text-pink-600', 'bg-pink-50');
+                }
+            }
+        }
+
+        function updateSearchClearBtn() {
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (!clearBtn) return;
+            if (searchQuery && searchQuery.trim() !== '') {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        }
+
+        function clearSearchText(e) {
+            if (e) e.stopPropagation();
+            const input = document.getElementById('searchInput');
+            searchQuery = '';
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            updateSearchClearBtn();
+            renderStories();
+        }
+
+        // --- MAIN SECTION SWITCHER (LIBRARY vs WHEEL) ---
+        function switchMainSection(section) {
+            activeMainSection = section;
+            const libSec = document.getElementById('librarySection');
+            const wheelSec = document.getElementById('wheelSection');
+            const btnLib = document.getElementById('navLibraryBtn');
+            const btnWheel = document.getElementById('navWheelBtn');
+
+            if (section === 'wheel') {
+                libSec.classList.add('hidden');
+                wheelSec.classList.remove('hidden');
+                btnWheel.className = 'p-2.5 bg-amber-50 text-amber-800 ring-1 ring-amber-200 rounded-xl text-sm font-semibold flex items-center gap-1 transition-colors relative';
+                btnLib.className = 'px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-colors';
+                populateWheelCoupleSelect();
+                syncWheelFromWantToRead();
+                setTimeout(resizeWheelCanvas, 30);
+            } else {
+                wheelSec.classList.add('hidden');
+                libSec.classList.remove('hidden');
+                btnLib.className = 'px-3 py-2 bg-pink-50 text-pink-700 rounded-xl text-sm font-semibold flex items-center gap-1.5 transition-colors';
+                btnWheel.className = 'p-2.5 text-slate-600 hover:text-pink-700 hover:bg-pink-50/70 rounded-xl text-sm font-semibold flex items-center gap-1 transition-colors relative';
+                renderAll();
+            }
+            lucide.createIcons();
+        }
+
+        function updateWheelBadgeCount() {
+            const wantCount = stories.filter(s => s.status === 'Muốn đọc').length;
+            const badge = document.getElementById('wheelBadgeCount');
+            if (badge) badge.textContent = wantCount;
+        }
+
+        // --- RENDERING ---
+        function renderAll() {
+            renderStats();
+            renderStatusTabs();
+            renderCoupleFilters();
+            renderGenreFilters();
+            renderStories();
+            updateWheelBadgeCount();
+            updateBulkActionBar();
+            if (activeMainSection === 'wheel') {
+                populateWheelCoupleSelect();
+                syncWheelFromWantToRead();
+            }
+            lucide.createIcons();
+        }
+
+        function renderStats() {
+            const total = stories.length;
+            const completed = stories.filter(s => s.status === 'Đã hoàn thành').length;
+            const reading = stories.filter(s => s.status === 'Đang đọc').length;
+            const wantToRead = stories.filter(s => s.status === 'Muốn đọc').length;
+
+            document.getElementById('statsContainer').innerHTML = `
+                <div class="bg-white px-3 py-2 rounded-xl border border-slate-200/80 shadow-2xs flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-pink-50 text-pink-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="library" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-medium text-slate-500 leading-tight truncate">Tổng số fanfic</p>
+                        <p class="text-sm font-bold text-slate-900 leading-tight mt-0.5">${total}</p>
+                    </div>
+                </div>
+                <div class="bg-white px-3 py-2 rounded-xl border border-slate-200/80 shadow-2xs flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-medium text-slate-500 leading-tight truncate">Đã hoàn thành</p>
+                        <p class="text-sm font-bold text-slate-900 leading-tight mt-0.5">${completed}</p>
+                    </div>
+                </div>
+                <div class="bg-white px-3 py-2 rounded-xl border border-slate-200/80 shadow-2xs flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-medium text-slate-500 leading-tight truncate">Đang đọc</p>
+                        <p class="text-sm font-bold text-slate-900 leading-tight mt-0.5">${reading}</p>
+                    </div>
+                </div>
+                <div onclick="switchMainSection('wheel')" class="cursor-pointer bg-white hover:border-amber-300 px-3 py-2 rounded-xl border border-slate-200/80 shadow-2xs flex items-center gap-2.5 transition-all group">
+                    <div class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 group-hover:bg-amber-100 flex items-center justify-center shrink-0 transition-colors">
+                        <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-medium text-slate-500 leading-tight truncate flex items-center gap-1">Muốn đọc <span class="text-[9px] text-amber-600 font-semibold">(Quay)</span></p>
+                        <p class="text-sm font-bold text-slate-900 leading-tight mt-0.5">${wantToRead}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStatusTabs() {
+            const statuses = ['Tất cả', ...getAllUniqueStatuses()];
+            const container = document.getElementById('statusTabs');
+            container.innerHTML = statuses.map(st => {
+                const count = st === 'Tất cả' ? stories.length : stories.filter(s => s.status === st).length;
+                const active = selectedStatus === st;
+                return `
+                    <button onclick="selectStatus('${escapeAttr(st)}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+                        active 
+                        ? 'bg-slate-900 text-white shadow-xs' 
+                        : 'text-slate-600 hover:bg-slate-100'
+                    }">
+                        <span>${escapeHtml(st)}</span>
+                        <span class="px-1.5 py-0.2 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-slate-200/70 text-slate-600'}">${count}</span>
+                    </button>
+                `;
+            }).join('') + `
+                <button onclick="openTagManagerModal()" title="Thêm trạng thái mới" class="px-2.5 py-1.5 rounded-xl text-xs font-medium text-pink-600 hover:bg-pink-50 border border-dashed border-pink-200 whitespace-nowrap flex items-center gap-1 transition-colors">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Trạng thái
+                </button>
+            `;
+        }
+
+        function renderCoupleFilters() {
+            const couples = getAllUniqueCouples();
+            const container = document.getElementById('coupleFilterContainer');
+            if (!container) return;
+
+            const allBtn = `
+                <button onclick="selectCoupleFilter('Tất cả')" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all border ${
+                    selectedCouple === 'Tất cả'
+                    ? 'bg-pink-600 text-white border-pink-600 font-semibold shadow-2xs'
+                    : 'bg-pink-50/60 text-pink-800 border-pink-200/70 hover:bg-pink-100/70'
+                }">
+                    Tất cả Couple
+                </button>
+            `;
+
+            const coupleBtns = couples.map(cp => {
+                const active = selectedCouple === cp;
+                const count = stories.filter(s => (s.couple || '').toLowerCase() === cp.toLowerCase()).length;
+                return `
+                    <button onclick="selectCoupleFilter('${escapeAttr(cp)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all border flex items-center gap-1 ${
+                        active 
+                        ? 'bg-pink-600 text-white border-pink-600 shadow-xs ring-2 ring-pink-200 font-semibold' 
+                        : 'bg-pink-50/60 text-pink-800 border-pink-200/70 hover:bg-pink-100/70'
+                    }">
+                        <span>💕 ${escapeHtml(cp)}</span>
+                        <span class="text-[10px] opacity-80">(${count})</span>
+                    </button>
+                `;
+            }).join('');
+
+            const addCoupleBtn = `
+                <button onclick="openTagManagerModal()" class="px-2.5 py-1 rounded-lg text-xs font-medium text-pink-600 hover:bg-pink-50 border border-dashed border-pink-300 flex items-center gap-1 transition-colors">
+                    <i data-lucide="plus" class="w-3 h-3"></i> Couple
+                </button>
+            `;
+
+            container.innerHTML = allBtn + coupleBtns + addCoupleBtn;
+        }
+
+        function renderGenreFilters() {
+            const genres = getAllUniqueGenres();
+            const container = document.getElementById('genreFilterContainer');
+            const summaryContainer = document.getElementById('activeFilterSummary');
+
+            const btnAnd = document.getElementById('btnModeAnd');
+            const btnOr = document.getElementById('btnModeOr');
+            if (filterMode === 'AND') {
+                btnAnd.className = 'px-2 py-0.5 rounded-md bg-white text-pink-700 shadow-2xs transition-all';
+                btnOr.className = 'px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-800 transition-all';
+            } else {
+                btnOr.className = 'px-2 py-0.5 rounded-md bg-white text-pink-700 shadow-2xs transition-all';
+                btnAnd.className = 'px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-800 transition-all';
+            }
+
+            const hasActiveFilters = selectedGenres.length > 0 || selectedCouple !== 'Tất cả' || selectedStatus !== 'Tất cả' || minRatingFilter > 0 || searchQuery !== '';
+            if (summaryContainer) {
+                summaryContainer.innerHTML = hasActiveFilters ? `
+                    <button onclick="resetAllFilters()" class="text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 rounded-lg flex items-center gap-1 transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Xóa bộ lọc
+                    </button>
+                ` : '';
+            }
+
+            const allBtn = `
+                <button onclick="clearGenreFilter()" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all border ${
+                    selectedGenres.length === 0
+                    ? 'bg-pink-50 text-pink-700 border-pink-200 font-semibold'
+                    : 'bg-slate-50 text-slate-600 border-slate-200/80 hover:bg-slate-100'
+                }">
+                    Tất cả
+                </button>
+            `;
+
+            const genreBtns = genres.map(g => {
+                const active = selectedGenres.includes(g);
+                const count = stories.filter(s => (s.genres || []).includes(g)).length;
+                return `
+                    <button onclick="toggleGenreFilter('${escapeAttr(g)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all border flex items-center gap-1.5 ${
+                        active 
+                        ? 'bg-pink-600 text-white border-pink-600 shadow-xs ring-2 ring-pink-200' 
+                        : 'bg-slate-50 text-slate-700 border-slate-200/80 hover:bg-slate-100'
+                    }">
+                        ${active ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
+                        <span>${escapeHtml(g)}</span>
+                        <span class="text-[10px] opacity-75">(${count})</span>
+                    </button>
+                `;
+            }).join('');
+
+            const addGenreBtn = `
+                <button onclick="openTagManagerModal()" title="Thêm thể loại mới" class="px-2.5 py-1 rounded-lg text-xs font-medium text-emerald-700 hover:bg-emerald-50 border border-dashed border-emerald-300 flex items-center gap-1 transition-colors">
+                    <i data-lucide="plus" class="w-3 h-3"></i> Thêm thể loại
+                </button>
+            `;
+
+            container.innerHTML = allBtn + genreBtns + addGenreBtn;
+        }
+
+        function getFilteredStories() {
+            return stories.filter(s => {
+                const matchStatus = selectedStatus === 'Tất cả' || s.status === selectedStatus;
+                const matchCouple = selectedCouple === 'Tất cả' || (s.couple || '').toLowerCase() === selectedCouple.toLowerCase();
+                const storyGenres = s.genres || [];
+
+                let matchGenre = true;
+                if (selectedGenres.length > 0) {
+                    if (filterMode === 'AND') {
+                        matchGenre = selectedGenres.every(g => storyGenres.includes(g));
+                    } else {
+                        matchGenre = selectedGenres.some(g => storyGenres.includes(g));
+                    }
+                }
+
+                const ratingVal = parseFloat(s.rating) || 0;
+                const matchRating = minRatingFilter <= 0 || ratingVal >= minRatingFilter;
+
+                const q = searchQuery.toLowerCase().trim();
+                const matchSearch = !q ||
+                    (s.title && s.title.toLowerCase().includes(q)) ||
+                    (s.originalTitle && s.originalTitle.toLowerCase().includes(q)) ||
+                    (s.couple && s.couple.toLowerCase().includes(q)) ||
+                    (s.author && s.author.toLowerCase().includes(q)) ||
+                    (s.review && s.review.toLowerCase().includes(q)) ||
+                    (s.pros && s.pros.toLowerCase().includes(q)) ||
+                    (s.cons && s.cons.toLowerCase().includes(q)) ||
+                    storyGenres.some(g => g.toLowerCase().includes(q));
+
+                return matchStatus && matchCouple && matchGenre && matchRating && matchSearch;
+            }).sort((a, b) => {
+                if (sortBy === 'rating-desc') return (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0);
+                if (sortBy === 'title-asc') return (a.title || '').localeCompare(b.title || '', 'vi');
+                return (b.updatedAt || 0) - (a.updatedAt || 0);
+            });
+        }
+
+        function renderStories() {
+            const filtered = getFilteredStories();
+            const container = document.getElementById('storiesContainer');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-12 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-50 text-pink-400 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="heart-off" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900">Không tìm thấy fanfic nào phù hợp</h3>
+                        <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Thử bỏ bớt điều kiện lọc couple, thể loại hoặc bấm nút "Thêm fanfic" để lưu bộ đầu tiên nhé.</p>
+                        ${(selectedGenres.length > 0 || selectedCouple !== 'Tất cả' || selectedStatus !== 'Tất cả' || minRatingFilter > 0 || searchQuery) ? `
+                            <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 bg-pink-50 text-pink-700 hover:bg-pink-100 rounded-xl text-xs font-semibold transition-colors">Đặt lại tất cả bộ lọc</button>
+                        ` : ''}
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            if (currentView === 'grid') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        ${filtered.map(story => {
+                            const isChecked = selectedStoryIds.has(story.id);
+                            return `
+                            <article onclick="${isBulkSelectMode ? `toggleStorySelection('${story.id}', event)` : `openDetailModal('${story.id}')`}" class="group bg-white rounded-2xl border ${isChecked ? 'border-pink-500 ring-2 ring-pink-200 bg-pink-50/10' : 'border-slate-200/80 hover:border-pink-300'} shadow-xs hover:shadow-md transition-all duration-200 flex flex-col overflow-hidden cursor-pointer relative">
+                                <!-- Top Gradient Banner -->
+                                <div class="h-36 relative overflow-hidden bg-gradient-to-br ${getGradientClass(story.title)}">
+                                    <div class="w-full h-full flex flex-col items-center justify-center px-5 pt-8 pb-4 text-white text-center">
+                                        <span class="font-extrabold text-lg sm:text-xl leading-snug line-clamp-2 drop-shadow-xs">${escapeHtml(story.title)}</span>
+                                        ${story.originalTitle ? `<span class="text-xs text-white/80 font-medium mt-1 line-clamp-1">${escapeHtml(story.originalTitle)}</span>` : ''}
+                                    </div>
+                                    
+                                    <!-- Bulk Selection Checkbox -->
+                                    <div onclick="toggleStorySelection('${story.id}', event)" class="absolute top-3 left-3 z-20 ${isBulkSelectMode || isChecked ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity">
+                                        <div class="w-6 h-6 rounded-lg ${isChecked ? 'bg-pink-600 border-pink-600 text-white' : 'bg-white/95 border-slate-300 text-transparent hover:border-pink-500'} border-2 shadow-sm flex items-center justify-center transition-all">
+                                            <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                                        ${getStatusBadge(story.status)}
+                                    </div>
+                                </div>
+
+                                <!-- Card Body -->
+                                <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-start justify-between gap-2">
+                                            <div>
+                                                <h3 class="font-bold text-slate-900 text-base leading-snug group-hover:text-pink-600 transition-colors line-clamp-2">${escapeHtml(story.title)}</h3>
+                                                ${story.originalTitle ? `<p class="text-xs text-slate-400 font-medium mt-0.5 line-clamp-1">${escapeHtml(story.originalTitle)}</p>` : ''}
+                                            </div>
+                                            <div class="shrink-0">${renderScoreBadge(story.rating)}</div>
+                                        </div>
+
+                                        <!-- Couple Badge -->
+                                        ${story.couple ? `
+                                            <div class="mt-2">
+                                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-50 text-pink-700 border border-pink-200/80">
+                                                    💕 ${escapeHtml(story.couple)}
+                                                </span>
+                                            </div>
+                                        ` : ''}
+
+                                        ${story.author ? `<p class="text-xs text-slate-500 mt-1.5 font-medium">✍️ ${escapeHtml(story.author)}</p>` : ''}
+                                        
+                                        <!-- Genres -->
+                                        <div class="flex flex-wrap gap-1.5 mt-2.5">
+                                            ${(story.genres || []).map(g => `
+                                                <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${getGenreColorClass(g)}">${escapeHtml(g)}</span>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+
+                                    <!-- Card Footer Actions -->
+                                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                                        <span class="text-pink-600 font-semibold group-hover:underline">Xem chi tiết &rarr;</span>
+                                        <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                                            ${story.link ? `
+                                                <a href="${escapeAttr(story.link)}" target="_blank" rel="noopener noreferrer" title="Mở link đọc" class="p-1.5 text-slate-500 hover:text-pink-600 hover:bg-pink-50 rounded-lg transition-colors">
+                                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                                </a>
+                                            ` : ''}
+                                            <button onclick="openStoryModal('${story.id}')" title="Chỉnh sửa" class="p-1.5 text-slate-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors">
+                                                <i data-lucide="pencil" class="w-4 h-4"></i>
+                                            </button>
+                                            <button onclick="deleteStory('${story.id}')" title="Xóa fanfic" class="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors">
+                                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        `}).join('')}
+                    </div>
+                `;
+            } else {
+                // Table View (Content hidden until clicked)
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200/80 bg-slate-50/70 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                                    <th class="py-3 pl-4 pr-2 w-10">
+                                        <input type="checkbox" onchange="toggleSelectAllVisibleFromTable(this.checked)" ${filtered.length > 0 && filtered.every(s => selectedStoryIds.has(s.id)) ? 'checked' : ''} class="rounded border-slate-300 text-pink-600 focus:ring-pink-500 cursor-pointer" title="Chọn tất cả">
+                                    </th>
+                                    <th class="py-3 px-4">Tên fanfic</th>
+                                    <th class="py-3 px-4">Couple</th>
+                                    <th class="py-3 px-4">Trạng thái</th>
+                                    <th class="py-3 px-4">Thể loại</th>
+                                    <th class="py-3 px-4">Điểm</th>
+                                    <th class="py-3 px-4 text-right">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm">
+                                ${filtered.map(story => {
+                                    const isChecked = selectedStoryIds.has(story.id);
+                                    return `
+                                    <tr onclick="${isBulkSelectMode ? `toggleStorySelection('${story.id}', event)` : `openDetailModal('${story.id}')`}" class="${isChecked ? 'bg-pink-50/60' : 'hover:bg-slate-50/90'} cursor-pointer transition-colors group">
+                                        <td class="py-3.5 pl-4 pr-2" onclick="event.stopPropagation()">
+                                            <input type="checkbox" onchange="toggleStorySelection('${story.id}', event)" ${isChecked ? 'checked' : ''} class="rounded border-slate-300 text-pink-600 focus:ring-pink-500 cursor-pointer">
+                                        </td>
+                                        <td class="py-3.5 px-4 max-w-sm">
+                                            <div class="font-bold text-slate-900 group-hover:text-pink-600 transition-colors line-clamp-1">${escapeHtml(story.title)}</div>
+                                            ${story.originalTitle ? `<div class="text-xs text-slate-400 font-medium line-clamp-1 mt-0.5">${escapeHtml(story.originalTitle)}</div>` : ''}
+                                            ${story.author ? `<div class="text-[11px] font-normal text-slate-400 mt-0.5">✍️ ${escapeHtml(story.author)}</div>` : ''}
+                                        </td>
+                                        <td class="py-3.5 px-4 whitespace-nowrap">
+                                            ${story.couple ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-50 text-pink-700 border border-pink-200/80">💕 ${escapeHtml(story.couple)}</span>` : '<span class="text-xs text-slate-400">—</span>'}
+                                        </td>
+                                        <td class="py-3.5 px-4 whitespace-nowrap">${getStatusBadge(story.status)}</td>
+                                        <td class="py-3.5 px-4">
+                                            <div class="flex flex-wrap gap-1 max-w-xs">
+                                                ${(story.genres || []).map(g => `
+                                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${getGenreColorClass(g)}">${escapeHtml(g)}</span>
+                                                `).join('')}
+                                            </div>
+                                        </td>
+                                        <td class="py-3.5 px-4 whitespace-nowrap">${renderScoreBadge(story.rating)}</td>
+                                        <td class="py-3.5 px-4 text-right whitespace-nowrap" onclick="event.stopPropagation()">
+                                            <div class="inline-flex items-center gap-1">
+                                                ${story.link ? `
+                                                    <a href="${escapeAttr(story.link)}" target="_blank" rel="noopener noreferrer" class="p-1.5 text-slate-400 hover:text-pink-600 rounded-lg">
+                                                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                                                    </a>
+                                                ` : ''}
+                                                <button onclick="openStoryModal('${story.id}')" class="p-1.5 text-slate-400 hover:text-amber-600 rounded-lg">
+                                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                                </button>
+                                                <button onclick="deleteStory('${story.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">
+                                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                `}).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+        }
+
+        // --- INTERACTIONS & FILTERS ---
+        function selectStatus(st) {
+            selectedStatus = st;
+            renderStatusTabs();
+            renderGenreFilters();
+            renderStories();
+            lucide.createIcons();
+        }
+
+        function selectCoupleFilter(cp) {
+            selectedCouple = cp;
+            renderCoupleFilters();
+            renderGenreFilters();
+            renderStories();
+            lucide.createIcons();
+        }
+
+        function toggleGenreFilter(g) {
+            const idx = selectedGenres.indexOf(g);
+            if (idx > -1) {
+                selectedGenres.splice(idx, 1);
+            } else {
+                selectedGenres.push(g);
+            }
+            renderGenreFilters();
+            renderStories();
+            lucide.createIcons();
+        }
+
+        function clearGenreFilter() {
+            selectedGenres = [];
+            renderGenreFilters();
+            renderStories();
+            lucide.createIcons();
+        }
+
+        function setFilterMode(mode) {
+            filterMode = mode;
+            renderGenreFilters();
+            renderStories();
+            lucide.createIcons();
+        }
+
+        function resetAllFilters() {
+            selectedStatus = 'Tất cả';
+            selectedCouple = 'Tất cả';
+            selectedGenres = [];
+            minRatingFilter = 0;
+            searchQuery = '';
+            const searchEl = document.getElementById('searchInput');
+            if (searchEl) searchEl.value = '';
+            collapseSearchBar();
+            document.getElementById('minRatingSelect').value = '0';
+            renderAll();
+        }
+
+        function setView(view) {
+            currentView = view;
+            const btnGrid = document.getElementById('btnViewGrid');
+            const btnTable = document.getElementById('btnViewTable');
+            if (view === 'grid') {
+                btnGrid.className = 'p-1.5 rounded-lg bg-white text-pink-600 shadow-xs transition-all';
+                btnTable.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+            } else {
+                btnTable.className = 'p-1.5 rounded-lg bg-white text-pink-600 shadow-xs transition-all';
+                btnGrid.className = 'p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all';
+            }
+            renderStories();
+        }
+
+        function setupEventListeners() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    searchQuery = e.target.value;
+                    updateSearchClearBtn();
+                    renderStories();
+                });
+
+                searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        collapseSearchBar();
+                    }
+                });
+            }
+
+            document.getElementById('minRatingSelect').addEventListener('change', (e) => {
+                minRatingFilter = parseFloat(e.target.value) || 0;
+                renderGenreFilters();
+                renderStories();
+                lucide.createIcons();
+            });
+
+            document.getElementById('sortSelect').addEventListener('change', (e) => {
+                sortBy = e.target.value;
+                renderStories();
+            });
+
+            const tagInput = document.getElementById('genreTagInput');
+            tagInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ',') {
+                    e.preventDefault();
+                    const val = tagInput.value.replace(',', '').trim();
+                    if (val) {
+                        addFormGenre(val);
+                        tagInput.value = '';
+                    }
+                }
+            });
+
+            document.getElementById('storyForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveStoryFromForm();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    if (activeMainSection === 'wheel' && !isSpinning) {
+                        e.preventDefault();
+                        spinWheel();
+                    }
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (activeMainSection === 'wheel') resizeWheelCanvas();
+            });
+
+            document.addEventListener('click', (e) => {
+                const searchWrapper = document.getElementById('searchBarWrapper');
+                const searchInputBox = document.getElementById('searchInputBox');
+                if (searchWrapper && searchInputBox && !searchInputBox.classList.contains('hidden') && !searchWrapper.contains(e.target)) {
+                    collapseSearchBar();
+                }
+
+                const statusWrapper = document.getElementById('statusDropdownWrapper');
+                const statusDropdown = document.getElementById('customStatusDropdown');
+                if (statusWrapper && statusDropdown && !statusWrapper.contains(e.target)) {
+                    statusDropdown.classList.add('hidden');
+                }
+                const coupleWrapper = document.getElementById('coupleDropdownWrapper');
+                const coupleDropdown = document.getElementById('customCoupleDropdown');
+                if (coupleWrapper && coupleDropdown && !coupleWrapper.contains(e.target)) {
+                    coupleDropdown.classList.add('hidden');
+                }
+            });
+
+            const mgrCoupleInput = document.getElementById('newCustomCoupleInput');
+            if (mgrCoupleInput) {
+                mgrCoupleInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); addCustomCoupleFromManager(); }
+                });
+            }
+            const mgrStatusInput = document.getElementById('newCustomStatusInput');
+            if (mgrStatusInput) {
+                mgrStatusInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); addCustomStatusFromManager(); }
+                });
+            }
+            const mgrGenreInput = document.getElementById('newCustomGenreInput');
+            if (mgrGenreInput) {
+                mgrGenreInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); addCustomGenreFromManager(); }
+                });
+            }
+        }
+
+        // --- BULK SELECTION & BATCH ACTIONS ---
+        function toggleBulkSelectMode() {
+            isBulkSelectMode = !isBulkSelectMode;
+            if (!isBulkSelectMode) {
+                selectedStoryIds.clear();
+            }
+            const btn = document.getElementById('btnToggleBulkSelect');
+            if (btn) {
+                if (isBulkSelectMode) {
+                    btn.className = 'px-3 py-1.5 bg-pink-600 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all';
+                    btn.innerHTML = `<i data-lucide="x" class="w-3.5 h-3.5"></i><span>Thoát chọn</span>`;
+                } else {
+                    btn.className = 'px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all';
+                    btn.innerHTML = `<i data-lucide="check-square" class="w-3.5 h-3.5 text-pink-600"></i><span>Chọn nhiều</span>`;
+                }
+            }
+            updateBulkActionBar();
+            renderStories();
+        }
+
+        function toggleStorySelection(id, event) {
+            if (event) event.stopPropagation();
+            if (selectedStoryIds.has(id)) {
+                selectedStoryIds.delete(id);
+            } else {
+                selectedStoryIds.add(id);
+            }
+            if (selectedStoryIds.size > 0 && !isBulkSelectMode) {
+                isBulkSelectMode = true;
+                const btn = document.getElementById('btnToggleBulkSelect');
+                if (btn) {
+                    btn.className = 'px-3 py-1.5 bg-pink-600 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs transition-all';
+                    btn.innerHTML = `<i data-lucide="x" class="w-3.5 h-3.5"></i><span>Thoát chọn</span>`;
+                }
+            }
+            updateBulkActionBar();
+            renderStories();
+        }
+
+        function toggleSelectAllVisibleFromTable(checked) {
+            const filtered = getFilteredStories();
+            if (checked) {
+                filtered.forEach(s => selectedStoryIds.add(s.id));
+                isBulkSelectMode = true;
+            } else {
+                filtered.forEach(s => selectedStoryIds.delete(s.id));
+            }
+            updateBulkActionBar();
+            renderStories();
+        }
+
+        function selectAllFilteredStories() {
+            const filtered = getFilteredStories();
+            filtered.forEach(s => selectedStoryIds.add(s.id));
+            updateBulkActionBar();
+            renderStories();
+        }
+
+        function clearBulkSelection() {
+            selectedStoryIds.clear();
+            isBulkSelectMode = false;
+            const btn = document.getElementById('btnToggleBulkSelect');
+            if (btn) {
+                btn.className = 'px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all';
+                btn.innerHTML = `<i data-lucide="check-square" class="w-3.5 h-3.5 text-pink-600"></i><span>Chọn nhiều</span>`;
+            }
+            updateBulkActionBar();
+            renderStories();
+        }
+
+        function updateBulkActionBar() {
+            const bar = document.getElementById('bulkActionBar');
+            const badge = document.getElementById('selectedCountBadge');
+            const selectEl = document.getElementById('bulkMoveStatusSelect');
+            if (!bar) return;
+
+            if (selectedStoryIds.size > 0) {
+                badge.textContent = selectedStoryIds.size;
+                selectEl.innerHTML = getAllUniqueStatuses().map(st => `<option value="${escapeAttr(st)}">Sang: ${escapeHtml(st)}</option>`).join('');
+                bar.classList.remove('hidden');
+                bar.classList.add('flex');
+            } else {
+                bar.classList.add('hidden');
+                bar.classList.remove('flex');
+            }
+            lucide.createIcons();
+        }
+
+        function bulkChangeStatus() {
+            if (selectedStoryIds.size === 0) return;
+            const targetStatus = document.getElementById('bulkMoveStatusSelect').value;
+            let count = 0;
+            stories.forEach(s => {
+                if (selectedStoryIds.has(s.id)) {
+                    s.status = targetStatus;
+                    s.updatedAt = Date.now();
+                    count++;
+                }
+            });
+            saveToStorage();
+            clearBulkSelection();
+            renderAll();
+            showToast(`Đã chuyển ${count} fanfic sang mục "${targetStatus}"!`);
+        }
+
+        function openBulkDeleteConfirmModal() {
+            if (selectedStoryIds.size === 0) return;
+            document.getElementById('confirmDeleteMessage').textContent = `Bạn có chắc muốn xóa vĩnh viễn ${selectedStoryIds.size} fanfic đã chọn?`;
+            const modal = document.getElementById('confirmDeleteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeBulkDeleteConfirmModal() {
+            const modal = document.getElementById('confirmDeleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executeBulkDelete() {
+            const count = selectedStoryIds.size;
+            stories = stories.filter(s => !selectedStoryIds.has(s.id));
+            saveToStorage();
+            closeBulkDeleteConfirmModal();
+            clearBulkSelection();
+            renderAll();
+            showToast(`Đã xóa ${count} fanfic đã chọn!`);
+        }
+
+        // --- CUSTOM COUPLE & STATUS DROPDOWNS IN FORM ---
+        function renderCoupleDropdownOptions(filterText = '') {
+            const dropdown = document.getElementById('customCoupleDropdown');
+            if (!dropdown) return;
+            const q = filterText.toLowerCase().trim();
+            const allCouples = getAllUniqueCouples();
+            const matched = allCouples.filter(cp => !q || cp.toLowerCase().includes(q));
+
+            let html = matched.map(cp => `
+                <button type="button" onclick="selectFormCouple('${escapeAttr(cp)}')" class="w-full text-left px-3.5 py-2 text-sm text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center justify-between transition-colors">
+                    <span>💕 ${escapeHtml(cp)}</span>
+                    ${document.getElementById('inputCouple').value === cp ? '<i data-lucide="check" class="w-4 h-4 text-pink-600"></i>' : ''}
+                </button>
+            `).join('');
+
+            if (q && !allCouples.some(cp => cp.toLowerCase() === q)) {
+                html += `
+                    <button type="button" onclick="selectFormCouple('${escapeAttr(filterText.trim())}')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-pink-600 bg-pink-50/60 hover:bg-pink-100 flex items-center gap-1.5 border-t border-slate-100">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm couple mới: "${escapeHtml(filterText.trim())}"
+                    </button>
+                `;
+            }
+
+            dropdown.innerHTML = html || '<div class="px-3.5 py-2 text-xs text-slate-400">Nhập tên couple mới...</div>';
+            lucide.createIcons();
+        }
+
+        function openCoupleDropdown() {
+            renderCoupleDropdownOptions('');
+            document.getElementById('customCoupleDropdown').classList.remove('hidden');
+        }
+
+        function filterCoupleDropdown() {
+            const val = document.getElementById('inputCouple').value;
+            renderCoupleDropdownOptions(val);
+            document.getElementById('customCoupleDropdown').classList.remove('hidden');
+        }
+
+        function toggleCoupleDropdown(e) {
+            if (e) e.stopPropagation();
+            const dropdown = document.getElementById('customCoupleDropdown');
+            if (dropdown.classList.contains('hidden')) {
+                openCoupleDropdown();
+            } else {
+                dropdown.classList.add('hidden');
+            }
+        }
+
+        function selectFormCouple(cp) {
+            document.getElementById('inputCouple').value = cp;
+            document.getElementById('customCoupleDropdown').classList.add('hidden');
+        }
+
+        function renderStatusDropdownOptions(filterText = '') {
+            const dropdown = document.getElementById('customStatusDropdown');
+            if (!dropdown) return;
+            const q = filterText.toLowerCase().trim();
+            const allStatuses = getAllUniqueStatuses();
+            const matched = allStatuses.filter(st => !q || st.toLowerCase().includes(q));
+
+            let html = matched.map(st => `
+                <button type="button" onclick="selectFormStatus('${escapeAttr(st)}')" class="w-full text-left px-3.5 py-2 text-sm text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center justify-between transition-colors">
+                    <span>${escapeHtml(st)}</span>
+                    ${document.getElementById('inputStatus').value === st ? '<i data-lucide="check" class="w-4 h-4 text-pink-600"></i>' : ''}
+                </button>
+            `).join('');
+
+            if (q && !allStatuses.some(st => st.toLowerCase() === q)) {
+                html += `
+                    <button type="button" onclick="selectFormStatus('${escapeAttr(filterText.trim())}')" class="w-full text-left px-3.5 py-2 text-xs font-semibold text-pink-600 bg-pink-50/60 hover:bg-pink-100 flex items-center gap-1.5 border-t border-slate-100">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tạo trạng thái mới: "${escapeHtml(filterText.trim())}"
+                    </button>
+                `;
+            }
+
+            dropdown.innerHTML = html || '<div class="px-3.5 py-2 text-xs text-slate-400">Nhập tên trạng thái mới...</div>';
+            lucide.createIcons();
+        }
+
+        function openStatusDropdown() {
+            renderStatusDropdownOptions('');
+            document.getElementById('customStatusDropdown').classList.remove('hidden');
+        }
+
+        function filterStatusDropdown() {
+            const val = document.getElementById('inputStatus').value;
+            renderStatusDropdownOptions(val);
+            document.getElementById('customStatusDropdown').classList.remove('hidden');
+        }
+
+        function toggleStatusDropdown(e) {
+            if (e) e.stopPropagation();
+            const dropdown = document.getElementById('customStatusDropdown');
+            if (dropdown.classList.contains('hidden')) {
+                openStatusDropdown();
+            } else {
+                dropdown.classList.add('hidden');
+            }
+        }
+
+        function selectFormStatus(st) {
+            document.getElementById('inputStatus').value = st;
+            document.getElementById('customStatusDropdown').classList.add('hidden');
+        }
+
+        // --- AUTO FETCH & TRANSLATE FANFIC TITLE FROM LINK ---
+        let linkDetectTimer = null;
+        function handleLinkAutoDetect() {
+            clearTimeout(linkDetectTimer);
+            linkDetectTimer = setTimeout(() => {
+                const urlVal = document.getElementById('inputLink').value.trim();
+                if (urlVal && /^https?:\/\/.+\..+/i.test(urlVal)) {
+                    fetchTitleFromLink(false);
+                }
+            }, 400);
+        }
+
+        function extractTitleFromUrlSlug(urlStr) {
+            try {
+                const u = new URL(urlStr);
+                const segments = u.pathname.split('/').filter(Boolean);
+                if (!segments.length) return '';
+                let slug = segments[segments.length - 1];
+                if (/^(chapters?|works?|chap|chuong|c|ep|episode|tap|p|read|doc)[-_\d]*$/i.test(slug) && segments.length > 1) {
+                    slug = segments[segments.length - 2];
+                }
+                slug = slug
+                    .replace(/\.(html|htm|php|aspx)$/i, '')
+                    .replace(/^\d+-/, '')
+                    .replace(/[-_]\d{4,}$/, '')
+                    .replace(/[-_]+/g, ' ')
+                    .trim();
+                if (!slug || /^\d+$/.test(slug)) return '';
+                return slug.replace(/\b\w/g, ch => ch.toUpperCase());
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function cleanFanficPageTitle(rawTitle) {
+            return rawTitle
+                .replace(/\s*-\s*Chapter\s*\d+.*$/i, '')
+                .replace(/\s*-\s*Archive of Our Own.*$/i, '')
+                .replace(/\s*[-|–—•:]\s*(Wattpad|Lofter|Pixiv|Tumblr|FanFiction\.Net|Đọc truyện|Truyện chữ|Wikidich|Wiki Dịch|Tàng Thư Viện).*$/i, '')
+                .trim();
+        }
+
+        async function translateTextToVietnamese(text) {
+            if (!text) return '';
+            const hasVi = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text);
+            if (hasVi) return text;
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 5000);
+                const apiUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=vi&dt=t&q=${encodeURIComponent(text)}`;
+                const res = await fetch(apiUrl, { signal: controller.signal });
+                clearTimeout(timer);
+                if (res.ok) {
+                    const json = await res.json();
+                    if (Array.isArray(json) && Array.isArray(json[0])) {
+                        return json[0].map(part => part[0] || '').join('').trim();
+                    }
+                }
+            } catch (e) {}
+            return text;
+        }
+
+        async function fetchTitleFromLink(forceOverwrite = false) {
+            const urlInput = document.getElementById('inputLink');
+            const titleInput = document.getElementById('inputTitle');
+            const origInput = document.getElementById('inputOriginalTitle');
+            const statusSpan = document.getElementById('linkFetchStatus');
+            const url = urlInput.value.trim();
+
+            if (!url) {
+                if (forceOverwrite) showToast('Vui lòng dán link fanfic trước!');
+                return;
+            }
+
+            if (statusSpan) statusSpan.textContent = '⏳ Đang lấy & dịch tên...';
+
+            let rawOriginal = '';
+
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5500);
+                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+                const resp = await fetch(proxyUrl, { signal: controller.signal });
+                clearTimeout(timeoutId);
+
+                if (resp.ok) {
+                    const data = await resp.json();
+                    const html = data.contents || '';
+                    const ogMatch = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) ||
+                                    html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title["']/i);
+                    const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+                    const extracted = (ogMatch ? ogMatch[1] : (titleMatch ? titleMatch[1] : ''))
+                        .replace(/&amp;/g, '&')
+                        .replace(/&quot;/g, '"')
+                        .replace(/&#039;|&#39;/g, "'")
+                        .trim();
+
+                    if (extracted && !/just a moment|attention required|403|404|cloudflare|archive of our own$/i.test(extracted)) {
+                        rawOriginal = cleanFanficPageTitle(extracted);
+                    }
+                }
+            } catch (e) {}
+
+            if (!rawOriginal) {
+                rawOriginal = extractTitleFromUrlSlug(url);
+            }
+
+            if (rawOriginal) {
+                const translatedVi = await translateTextToVietnamese(rawOriginal);
+                if (forceOverwrite || !titleInput.value.trim()) {
+                    titleInput.value = translatedVi || rawOriginal;
+                }
+                if (forceOverwrite || !origInput.value.trim()) {
+                    origInput.value = rawOriginal;
+                }
+                if (statusSpan) statusSpan.textContent = '✅ Đã tự điền tên tiếng Việt & tên gốc';
+                if (forceOverwrite) showToast('Đã lấy và dịch tên fanfic thành công!');
+            } else {
+                if (statusSpan) statusSpan.textContent = '⚠️ Link ẩn tiêu đề, hãy nhập tên thủ công';
+                if (forceOverwrite) showToast('Không đọc được tiêu đề tự động từ link này!');
+            }
+        }
+
+        // --- MODAL ADD / EDIT (SINGLE & BULK) ---
+        function switchAddMode(mode) {
+            const formEl = document.getElementById('storyForm');
+            const bulkEl = document.getElementById('bulkAddPanel');
+            const tabSingle = document.getElementById('tabSingleMode');
+            const tabBulk = document.getElementById('tabBulkMode');
+            const btnSingle = document.getElementById('btnSubmitSingle');
+            const btnBulk = document.getElementById('btnSubmitBulk');
+
+            if (mode === 'bulk') {
+                formEl.classList.add('hidden');
+                bulkEl.classList.remove('hidden');
+                tabBulk.className = 'px-3 py-1 rounded-lg bg-white text-emerald-700 shadow-2xs transition-all';
+                tabSingle.className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+                btnSingle.classList.add('hidden');
+                btnBulk.classList.remove('hidden');
+                document.getElementById('modalTitle').textContent = 'Thêm hàng loạt';
+                const statusSelect = document.getElementById('bulkDefaultStatus');
+                statusSelect.innerHTML = getAllUniqueStatuses().map(st => `<option value="${escapeAttr(st)}" ${st === 'Muốn đọc' ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('');
+            } else {
+                bulkEl.classList.add('hidden');
+                formEl.classList.remove('hidden');
+                tabSingle.className = 'px-3 py-1 rounded-lg bg-white text-pink-700 shadow-2xs transition-all';
+                tabBulk.className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+                btnBulk.classList.add('hidden');
+                btnSingle.classList.remove('hidden');
+                document.getElementById('modalTitle').textContent = document.getElementById('storyId').value ? 'Chỉnh sửa fanfic' : 'Thêm fanfic';
+            }
+            lucide.createIcons();
+        }
+
+        function openStoryModal(id = null, initialMode = 'single') {
+            const modal = document.getElementById('storyModal');
+            const form = document.getElementById('storyForm');
+            const modeSwitch = document.getElementById('addModeSwitch');
+            form.reset();
+            document.getElementById('bulkStoriesTextarea').value = '';
+            document.getElementById('bulkSharedCouple').value = '';
+            document.getElementById('bulkSharedGenres').value = '';
+            document.getElementById('customStatusDropdown').classList.add('hidden');
+            document.getElementById('customCoupleDropdown').classList.add('hidden');
+            const statusSpan = document.getElementById('linkFetchStatus');
+            if (statusSpan) statusSpan.textContent = '';
+            formGenres = [];
+
+            if (id) {
+                const story = stories.find(s => s.id === id);
+                if (!story) return;
+                modeSwitch.classList.add('hidden');
+                switchAddMode('single');
+                document.getElementById('modalTitle').textContent = 'Chỉnh sửa fanfic';
+                document.getElementById('storyId').value = story.id;
+                document.getElementById('inputLink').value = story.link || '';
+                document.getElementById('inputTitle').value = story.title || '';
+                document.getElementById('inputOriginalTitle').value = story.originalTitle || '';
+                document.getElementById('inputCouple').value = story.couple || '';
+                document.getElementById('inputAuthor').value = story.author || '';
+                document.getElementById('inputStatus').value = story.status || 'Đang đọc';
+                document.getElementById('inputRating').value = story.rating || '';
+                document.getElementById('inputReview').value = story.review || '';
+                document.getElementById('inputPros').value = story.pros || '';
+                document.getElementById('inputCons').value = story.cons || '';
+                formGenres = [...(story.genres || [])];
+            } else {
+                modeSwitch.classList.remove('hidden');
+                document.getElementById('storyId').value = '';
+                document.getElementById('inputStatus').value = '';
+                switchAddMode(initialMode);
+            }
+
+            renderFormGenres();
+            renderQuickGenreSuggestions();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeStoryModal() {
+            const modal = document.getElementById('storyModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function addFormGenre(g) {
+            const clean = g.trim();
+            if (!clean) return;
+            if (!formGenres.some(item => item.toLowerCase() === clean.toLowerCase())) {
+                formGenres.push(clean);
+                renderFormGenres();
+            }
+        }
+
+        function removeFormGenre(idx) {
+            formGenres.splice(idx, 1);
+            renderFormGenres();
+        }
+
+        function renderFormGenres() {
+            const container = document.getElementById('selectedFormGenres');
+            container.innerHTML = formGenres.map((g, i) => `
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-xs font-medium border ${getGenreColorClass(g)}">
+                    ${escapeHtml(g)}
+                    <button type="button" onclick="removeFormGenre(${i})" class="hover:opacity-70 font-bold">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        function renderQuickGenreSuggestions() {
+            const container = document.getElementById('quickGenreSuggestions');
+            const available = getAllUniqueGenres().slice(0, 14);
+            container.innerHTML = `<span class="text-[11px] text-slate-400">Gợi ý:</span>` + available.map(g => `
+                <button type="button" onclick="addFormGenre('${escapeAttr(g)}')" class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 hover:bg-pink-50 hover:text-pink-700 text-slate-600 transition-colors">+ ${escapeHtml(g)}</button>
+            `).join('');
+        }
+
+        function saveStoryFromForm() {
+            const id = document.getElementById('storyId').value;
+            const pendingTag = document.getElementById('genreTagInput').value.trim();
+            if (pendingTag) addFormGenre(pendingTag);
+
+            const coupleVal = document.getElementById('inputCouple').value.trim();
+            const reviewVal = document.getElementById('inputReview').value.trim();
+            const prosVal = document.getElementById('inputPros').value.trim();
+            const consVal = document.getElementById('inputCons').value.trim();
+            let statusVal = document.getElementById('inputStatus').value.trim();
+            if (!statusVal) {
+                statusVal = (!reviewVal && !prosVal && !consVal) ? 'Muốn đọc' : 'Đang đọc';
+            }
+
+            if (coupleVal && !customCouples.some(c => c.toLowerCase() === coupleVal.toLowerCase())) {
+                customCouples.push(coupleVal);
+            }
+
+            if (!customStatuses.some(st => st.toLowerCase() === statusVal.toLowerCase())) {
+                customStatuses.push(statusVal);
+            }
+
+            formGenres.forEach(g => {
+                if (!customGenres.some(cg => cg.toLowerCase() === g.toLowerCase())) {
+                    customGenres.push(g);
+                }
+            });
+
+            const existing = id ? stories.find(s => s.id === id) : null;
+            const storyObj = {
+                id: id || 'fic-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                title: document.getElementById('inputTitle').value.trim(),
+                originalTitle: document.getElementById('inputOriginalTitle').value.trim(),
+                couple: coupleVal,
+                author: document.getElementById('inputAuthor').value.trim(),
+                status: statusVal,
+                rating: parseFloat(document.getElementById('inputRating').value) || 0,
+                genres: [...formGenres],
+                cover: existing ? (existing.cover || '') : '',
+                link: document.getElementById('inputLink').value.trim(),
+                review: reviewVal,
+                pros: prosVal,
+                cons: consVal,
+                updatedAt: Date.now()
+            };
+
+            if (!storyObj.title) return;
+
+            if (id) {
+                const index = stories.findIndex(s => s.id === id);
+                if (index > -1) stories[index] = storyObj;
+                showToast('Đã cập nhật fanfic!');
+            } else {
+                stories.unshift(storyObj);
+                showToast(statusVal === 'Muốn đọc' ? 'Đã thêm vào Muốn đọc & Vòng quay!' : 'Đã thêm fanfic mới!');
+            }
+
+            saveToStorage();
+            closeStoryModal();
+            renderAll();
+        }
+
+        function saveBulkStories() {
+            const rawText = document.getElementById('bulkStoriesTextarea').value;
+            const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+            if (lines.length === 0) {
+                showToast('Vui lòng nhập ít nhất 1 tên fanfic!');
+                return;
+            }
+
+            const defaultStatus = document.getElementById('bulkDefaultStatus').value || 'Muốn đọc';
+            const sharedCouple = document.getElementById('bulkSharedCouple').value.trim();
+            const sharedGenresRaw = document.getElementById('bulkSharedGenres').value;
+            const sharedGenres = sharedGenresRaw
+                ? sharedGenresRaw.split(',').map(g => g.trim()).filter(Boolean)
+                : [];
+
+            if (sharedCouple && !customCouples.some(c => c.toLowerCase() === sharedCouple.toLowerCase())) {
+                customCouples.push(sharedCouple);
+            }
+
+            let addedCount = 0;
+            lines.reverse().forEach((line, idx) => {
+                const cleanLine = line.replace(/^[-*•\d.)]+\s*/, '').trim();
+                if (!cleanLine) return;
+
+                const parts = cleanLine.split('|').map(p => p.trim());
+                const title = parts[0];
+                if (!title) return;
+
+                const couple = parts[1] || sharedCouple;
+                if (couple && !customCouples.some(c => c.toLowerCase() === couple.toLowerCase())) {
+                    customCouples.push(couple);
+                }
+
+                const lineGenres = parts[2]
+                    ? parts[2].split(',').map(g => g.trim()).filter(Boolean)
+                    : [];
+                const mergedGenres = Array.from(new Set([...sharedGenres, ...lineGenres]));
+                mergedGenres.forEach(g => {
+                    if (!customGenres.some(cg => cg.toLowerCase() === g.toLowerCase())) {
+                        customGenres.push(g);
+                    }
+                });
+
+                const rating = parts[3] ? (parseFloat(parts[3].replace(',', '.')) || 0) : 0;
+                const review = parts[4] || '';
+                const finalStatus = !review ? 'Muốn đọc' : defaultStatus;
+
+                stories.unshift({
+                    id: 'fic-bulk-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5),
+                    title,
+                    couple,
+                    author: '',
+                    status: finalStatus,
+                    rating,
+                    genres: mergedGenres,
+                    cover: '',
+                    link: '',
+                    review,
+                    pros: '',
+                    cons: '',
+                    updatedAt: Date.now() + idx
+                });
+                addedCount++;
+            });
+
+            saveToStorage();
+            closeStoryModal();
+            renderAll();
+            showToast(`Đã thêm đồng loạt ${addedCount} fanfic!`);
+        }
+
+        function deleteStory(id) {
+            stories = stories.filter(s => s.id !== id);
+            excludedWheelIds.delete(id);
+            selectedStoryIds.delete(id);
+            saveToStorage();
+            renderAll();
+            showToast('Đã xóa fanfic khỏi danh sách!');
+        }
+
+        // --- DETAIL READER MODAL ---
+        function openDetailModal(id) {
+            const story = stories.find(s => s.id === id);
+            if (!story) return;
+
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('detailModalContent');
+
+            content.innerHTML = `
+                <div class="relative h-36 bg-gradient-to-br ${getGradientClass(story.title)} shrink-0 flex items-end p-6">
+                    <button onclick="closeDetailModal()" class="absolute top-4 right-4 p-2 bg-black/35 hover:bg-black/55 text-white rounded-xl backdrop-blur-xs transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                    <div class="relative z-10 text-white space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            ${getStatusBadge(story.status)}
+                            ${renderScoreBadge(story.rating)}
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold leading-tight drop-shadow-xs">${escapeHtml(story.title)}</h2>
+                        ${story.originalTitle ? `<p class="text-xs sm:text-sm text-white/85 font-medium">${escapeHtml(story.originalTitle)}</p>` : ''}
+                    </div>
+                </div>
+
+                <div class="p-6 overflow-y-auto space-y-4 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            ${story.couple ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-50 text-pink-700 border border-pink-200/80">💕 ${escapeHtml(story.couple)}</span>` : ''}
+                            <span>${story.author ? `✍️ Tác giả: <strong class="text-slate-700">${escapeHtml(story.author)}</strong>` : 'Chưa cập nhật tác giả'}</span>
+                        </div>
+                        ${story.link ? `
+                            <a href="${escapeAttr(story.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-pink-600 font-semibold hover:underline">
+                                <span>Đọc fanfic ngay</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        ` : ''}
+                    </div>
+
+                    ${(story.genres && story.genres.length) ? `
+                        <div class="flex flex-wrap gap-1.5">
+                            ${story.genres.map(g => `<span class="px-2.5 py-1 rounded-lg text-xs font-medium border ${getGenreColorClass(g)}">${escapeHtml(g)}</span>`).join('')}
+                        </div>
+                    ` : ''}
+
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Nội dung</h4>
+                        <div class="bg-slate-50/80 p-4 rounded-2xl border border-slate-200/60 text-sm text-slate-700 leading-relaxed whitespace-pre-line">
+                            ${story.review ? escapeHtml(story.review) : '<span class="italic text-slate-400">Chưa có nội dung cho fanfic này. Bấm "Chỉnh sửa" để ghi lại nhé!</span>'}
+                        </div>
+                    </div>
+
+                    ${(story.pros || story.cons) ? `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                            <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200/70 space-y-1.5">
+                                <h4 class="text-xs font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
+                                    <i data-lucide="thumbs-up" class="w-3.5 h-3.5 text-emerald-600"></i> Điểm tốt
+                                </h4>
+                                <div class="text-xs text-emerald-950 leading-relaxed whitespace-pre-line">
+                                    ${story.pros ? escapeHtml(story.pros) : '<span class="italic text-emerald-600/60">Chưa ghi chú</span>'}
+                                </div>
+                            </div>
+                            <div class="bg-rose-50/60 p-4 rounded-2xl border border-rose-200/70 space-y-1.5">
+                                <h4 class="text-xs font-bold text-rose-800 uppercase tracking-wider flex items-center gap-1.5">
+                                    <i data-lucide="thumbs-down" class="w-3.5 h-3.5 text-rose-600"></i> Điểm xấu
+                                </h4>
+                                <div class="text-xs text-rose-950 leading-relaxed whitespace-pre-line">
+                                    ${story.cons ? escapeHtml(story.cons) : '<span class="italic text-rose-600/60">Chưa ghi chú</span>'}
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between">
+                    <button onclick="closeDetailModal(); deleteStory('${story.id}')" class="px-3 py-1.5 text-rose-600 hover:bg-rose-50 rounded-xl text-xs font-semibold transition-colors">Xóa fanfic</button>
+                    <div class="flex items-center gap-2">
+                        <button onclick="closeDetailModal()" class="px-4 py-1.5 text-slate-600 hover:bg-slate-200/70 rounded-xl text-xs font-semibold">Đóng</button>
+                        <button onclick="closeDetailModal(); openStoryModal('${story.id}')" class="px-4 py-1.5 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-semibold">Chỉnh sửa</button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- WHEEL OF WANT-TO-READ FANFICS ---
+        function populateWheelCoupleSelect() {
+            const select = document.getElementById('wheelCoupleFilter');
+            if (!select) return;
+            const currentVal = select.value || 'ALL';
+            const wantStories = stories.filter(s => s.status === 'Muốn đọc');
+            const couples = Array.from(new Set(wantStories.map(s => s.couple).filter(Boolean)));
+            select.innerHTML = `<option value="ALL">Tất cả Couple (${wantStories.length})</option>` +
+                couples.map(cp => `<option value="${escapeAttr(cp)}" ${currentVal === cp ? 'selected' : ''}>💕 ${escapeHtml(cp)}</option>`).join('');
+        }
+
+        function syncWheelFromWantToRead() {
+            const coupleFilter = document.getElementById('wheelCoupleFilter')?.value || 'ALL';
+            const wantStories = stories.filter(s => {
+                if (s.status !== 'Muốn đọc') return false;
+                if (coupleFilter !== 'ALL' && (s.couple || '') !== coupleFilter) return false;
+                return true;
+            });
+
+            wheelItems = wantStories.filter(s => !excludedWheelIds.has(s.id));
+            renderWheelChecklist(wantStories);
+            drawWheel();
+        }
+
+        function renderWheelChecklist(wantStories) {
+            const container = document.getElementById('wheelItemsChecklist');
+            const badge = document.getElementById('wheelListCountBadge');
+            if (!container) return;
+            if (badge) badge.textContent = wheelItems.length;
+
+            if (wantStories.length === 0) {
+                container.innerHTML = `
+                    <div class="p-6 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                        <p class="text-xs font-semibold text-slate-600">Mục "Muốn đọc" đang trống</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Thêm fanfic ở khung phía trên hoặc thêm hàng loạt để vòng quay tự cập nhật!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = wantStories.map((s, idx) => {
+                const isIncluded = !excludedWheelIds.has(s.id);
+                const sliceColor = WHEEL_SLICE_COLORS[idx % WHEEL_SLICE_COLORS.length];
+                return `
+                    <label class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border ${isIncluded ? 'bg-white border-slate-200/80' : 'bg-slate-50 border-slate-100 opacity-55'} hover:border-pink-300 cursor-pointer transition-all">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <input type="checkbox" ${isIncluded ? 'checked' : ''} onchange="toggleWheelStoryInclude('${s.id}')" class="rounded border-slate-300 text-pink-600 focus:ring-pink-500">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${sliceColor}"></span>
+                            <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(s.title)}</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            ${s.couple ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-pink-50 text-pink-700">💕 ${escapeHtml(s.couple)}</span>` : ''}
+                        </div>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function toggleWheelStoryInclude(id) {
+            if (excludedWheelIds.has(id)) {
+                excludedWheelIds.delete(id);
+            } else {
+                excludedWheelIds.add(id);
+            }
+            syncWheelFromWantToRead();
+        }
+
+        function quickAddFromWheelPanel() {
+            const textarea = document.getElementById('wheelQuickAddInput');
+            const lines = textarea.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            if (lines.length === 0) {
+                showToast('Nhập ít nhất 1 tên fanfic để đưa lên vòng quay!');
+                return;
+            }
+
+            lines.reverse().forEach((line, idx) => {
+                const cleanLine = line.replace(/^[-*•\d.)]+\s*/, '').trim();
+                if (!cleanLine) return;
+                const parts = cleanLine.split('|').map(p => p.trim());
+                const title = parts[0];
+                const couple = parts[1] || '';
+                const genres = parts[2] ? parts[2].split(',').map(g => g.trim()).filter(Boolean) : [];
+                if (!title) return;
+
+                if (couple && !customCouples.some(c => c.toLowerCase() === couple.toLowerCase())) {
+                    customCouples.push(couple);
+                }
+
+                stories.unshift({
+                    id: 'fic-wheel-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5),
+                    title,
+                    couple,
+                    author: '',
+                    status: 'Muốn đọc',
+                    rating: 0,
+                    genres,
+                    cover: '',
+                    link: '',
+                    review: '',
+                    pros: '',
+                    cons: '',
+                    updatedAt: Date.now() + idx
+                });
+            });
+
+            textarea.value = '';
+            saveToStorage();
+            updateWheelBadgeCount();
+            populateWheelCoupleSelect();
+            syncWheelFromWantToRead();
+            showToast(`Đã đưa ${lines.length} fanfic vào mục Muốn đọc & Vòng quay!`);
+        }
+
+        function shuffleWheelItems() {
+            if (isSpinning || wheelItems.length < 2) return;
+            for (let i = wheelItems.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [wheelItems[i], wheelItems[j]] = [wheelItems[j], wheelItems[i]];
+            }
+            drawWheel();
+            showToast('Đã xáo trộn thứ tự trên vòng quay!');
+        }
+
+        function resizeWheelCanvas() {
+            const wrapper = document.getElementById('wheelCanvasWrapper');
+            const canvas = document.getElementById('wheelCanvas');
+            if (!wrapper || !canvas) return;
+            const size = Math.min(wrapper.clientWidth || 440, 460);
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            drawWheel();
+        }
+
+        function drawCurvedGuideText(ctx, text, cx, cy, radius, startAngle, endAngle, isBottom) {
+            ctx.save();
+            ctx.font = '800 17px Inter, sans-serif';
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.55)';
+            ctx.shadowBlur = 6;
+            ctx.shadowOffsetY = 2;
+
+            const chars = text.split('');
+            const totalAngle = endAngle - startAngle;
+            const step = totalAngle / Math.max(chars.length - 1, 1);
+
+            chars.forEach((ch, i) => {
+                const angle = isBottom ? (endAngle - i * step) : (startAngle + i * step);
+                ctx.save();
+                ctx.translate(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+                ctx.rotate(isBottom ? angle - Math.PI / 2 : angle + Math.PI / 2);
+                ctx.fillText(ch, 0, 0);
+                ctx.restore();
+            });
+            ctx.restore();
+        }
+
+        function drawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas) return;
+            const dpr = window.devicePixelRatio || 1;
+            const size = canvas.width / dpr;
+            if (!size) return;
+
+            const ctx = canvas.getContext('2d');
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = size / 2 - 18;
+
+            ctx.clearRect(0, 0, size, size);
+
+            const items = wheelItems.length > 0
+                ? wheelItems
+                : [{ title: 'Thêm fic vào Muốn đọc' }, { title: 'Để bắt đầu quay!' }];
+            const count = items.length;
+            const arc = (Math.PI * 2) / count;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius + 3, 0, Math.PI * 2);
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+            ctx.shadowBlur = 16;
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.restore();
+
+            for (let i = 0; i < count; i++) {
+                const startAngle = wheelAngle + i * arc;
+                const endAngle = startAngle + arc;
+                const bgColor = wheelItems.length > 0 ? WHEEL_SLICE_COLORS[i % WHEEL_SLICE_COLORS.length] : '#E2E8F0';
+
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = bgColor;
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(startAngle + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#1E293B';
+                const fontSize = count > 18 ? 11 : count > 10 ? 13 : 15;
+                ctx.font = `600 ${fontSize}px Inter, sans-serif`;
+
+                let label = items[i].title || '';
+                const maxTextWidth = radius - 58;
+                while (ctx.measureText(label).width > maxTextWidth && label.length > 4) {
+                    label = label.slice(0, -2) + '…';
+                }
+                ctx.fillText(label, radius - 22, 0);
+                ctx.restore();
+            }
+
+            const hubRadius = Math.max(30, radius * 0.17);
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, hubRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.25)';
+            ctx.shadowBlur = 10;
+            ctx.fill();
+            ctx.restore();
+
+            if (!isSpinning && wheelItems.length > 0) {
+                const textRadius = radius * 0.56;
+                drawCurvedGuideText(ctx, 'Nhấp để quay', cx, cy, textRadius, -Math.PI * 0.72, -Math.PI * 0.28, false);
+                drawCurvedGuideText(ctx, 'hoặc nhấn Ctrl+Enter', cx, cy, textRadius, Math.PI * 0.18, Math.PI * 0.82, true);
+            }
+
+            ctx.save();
+            const pointerX = cx + radius + 12;
+            const pointerY = cy;
+            ctx.beginPath();
+            ctx.moveTo(pointerX - 28, pointerY);
+            ctx.lineTo(pointerX + 2, pointerY - 13);
+            ctx.lineTo(pointerX - 4, pointerY);
+            ctx.lineTo(pointerX + 2, pointerY + 13);
+            ctx.closePath();
+
+            const grad = ctx.createLinearGradient(pointerX - 28, pointerY - 13, pointerX + 2, pointerY + 13);
+            grad.addColorStop(0, '#EC4899');
+            grad.addColorStop(1, '#9333EA');
+            ctx.fillStyle = grad;
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
+            ctx.shadowBlur = 6;
+            ctx.shadowOffsetY = 2;
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function playWheelTickSound() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!window._wheelAudioCtx) window._wheelAudioCtx = new AudioCtx();
+                const ctx = window._wheelAudioCtx;
+                if (ctx.state === 'suspended') ctx.resume();
+
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(520, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.035);
+
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.04);
+            } catch (e) {}
+        }
+
+        function spinWheel() {
+            if (isSpinning) return;
+            if (wheelItems.length === 0) {
+                showToast('Mục "Muốn đọc" chưa có fanfic nào để quay!');
+                return;
+            }
+
+            isSpinning = true;
+            const startAngle = wheelAngle;
+            const extraSpins = (5 + Math.random() * 4) * Math.PI * 2;
+            const targetAngle = startAngle + extraSpins;
+            const duration = 4200;
+            const startTime = performance.now();
+            const count = wheelItems.length;
+            const arc = (Math.PI * 2) / count;
+
+            function animateSpin(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 4);
+                wheelAngle = startAngle + (targetAngle - startAngle) * ease;
+
+                const normalized = (((-wheelAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+                const currentIndex = Math.floor(normalized / arc) % count;
+                if (currentIndex !== lastTickIndex) {
+                    lastTickIndex = currentIndex;
+                    playWheelTickSound();
+                }
+
+                drawWheel();
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    isSpinning = false;
+                    drawWheel();
+                    const winner = wheelItems[currentIndex];
+                    if (winner) openWinnerModal(winner);
+                }
+            }
+
+            requestAnimationFrame(animateSpin);
+        }
+
+        function openWinnerModal(story) {
+            currentWinnerStory = story;
+            document.getElementById('winnerStoryTitle').textContent = story.title;
+            const coupleTag = story.couple
+                ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-50 text-pink-700 border border-pink-200">💕 ${escapeHtml(story.couple)}</span>`
+                : '';
+            const genreTags = (story.genres || []).map(g =>
+                `<span class="px-2.5 py-0.5 rounded-md text-xs font-medium border ${getGenreColorClass(g)}">${escapeHtml(g)}</span>`
+            ).join('');
+            document.getElementById('winnerStoryMeta').innerHTML = coupleTag + genreTags;
+
+            const btnStart = document.getElementById('btnStartReadingWinner');
+            btnStart.onclick = () => {
+                const target = stories.find(s => s.id === story.id);
+                if (target) {
+                    target.status = 'Đang đọc';
+                    target.updatedAt = Date.now();
+                    saveToStorage();
+                    updateWheelBadgeCount();
+                    populateWheelCoupleSelect();
+                    syncWheelFromWantToRead();
+                    showToast(`Đã chuyển "${target.title}" sang Đang đọc!`);
+                }
+                closeWinnerModal();
+            };
+
+            const modal = document.getElementById('winnerModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeWinnerModal() {
+            const modal = document.getElementById('winnerModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('wheelCanvas');
+            if (canvas) {
+                canvas.addEventListener('click', () => {
+                    if (!isSpinning) spinWheel();
+                });
+            }
+        });
+
+        // --- CUSTOM COUPLE, STATUS & GENRE MANAGER MODAL ---
+        function openTagManagerModal() {
+            renderTagManagerLists();
+            const modal = document.getElementById('tagManagerModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeTagManagerModal() {
+            const modal = document.getElementById('tagManagerModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            renderAll();
+        }
+
+        function renderTagManagerLists() {
+            const coupleContainer = document.getElementById('managerCouplesList');
+            const statusContainer = document.getElementById('managerStatusesList');
+            const genreContainer = document.getElementById('managerGenresList');
+
+            coupleContainer.innerHTML = getAllUniqueCouples().map(cp => `
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-pink-50 text-pink-700 border border-pink-200">
+                    💕 ${escapeHtml(cp)}
+                    <button type="button" onclick="removeCustomCouple('${escapeAttr(cp)}')" class="text-pink-400 hover:text-rose-700 font-bold">&times;</button>
+                </span>
+            `).join('');
+
+            statusContainer.innerHTML = getAllUniqueStatuses().map(st => {
+                const isDefault = DEFAULT_STATUSES.includes(st);
+                return `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+                        ${escapeHtml(st)}
+                        ${!isDefault ? `<button type="button" onclick="removeCustomStatus('${escapeAttr(st)}')" class="text-slate-400 hover:text-rose-600 font-bold">&times;</button>` : ''}
+                    </span>
+                `;
+            }).join('');
+
+            genreContainer.innerHTML = getAllUniqueGenres().map(g => `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border ${getGenreColorClass(g)}">
+                    ${escapeHtml(g)}
+                    <button type="button" onclick="removeCustomGenre('${escapeAttr(g)}')" class="opacity-60 hover:opacity-100 font-bold ml-0.5">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        function addCustomCoupleFromManager() {
+            const input = document.getElementById('newCustomCoupleInput');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!customCouples.some(c => c.toLowerCase() === val.toLowerCase())) {
+                customCouples.push(val);
+                saveToStorage();
+                renderTagManagerLists();
+                showToast(`Đã thêm couple "${val}"!`);
+            }
+            input.value = '';
+        }
+
+        function removeCustomCouple(cp) {
+            customCouples = customCouples.filter(c => c.toLowerCase() !== cp.toLowerCase());
+            stories.forEach(s => {
+                if (s.couple && s.couple.trim().toLowerCase() === cp.toLowerCase()) {
+                    s.couple = '';
+                }
+            });
+            if (selectedCouple.toLowerCase() === cp.toLowerCase()) selectedCouple = 'Tất cả';
+            saveToStorage();
+            renderTagManagerLists();
+            renderAll();
+            showToast(`Đã xóa couple "${cp}"!`);
+        }
+
+        function addCustomStatusFromManager() {
+            const input = document.getElementById('newCustomStatusInput');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!customStatuses.some(s => s.toLowerCase() === val.toLowerCase())) {
+                customStatuses.push(val);
+                saveToStorage();
+                renderTagManagerLists();
+                showToast(`Đã thêm trạng thái "${val}"!`);
+            }
+            input.value = '';
+        }
+
+        function removeCustomStatus(st) {
+            customStatuses = customStatuses.filter(s => s.toLowerCase() !== st.toLowerCase());
+            stories.forEach(s => {
+                if (s.status && s.status.trim().toLowerCase() === st.toLowerCase()) {
+                    s.status = 'Muốn đọc';
+                }
+            });
+            if (selectedStatus.toLowerCase() === st.toLowerCase()) selectedStatus = 'Tất cả';
+            saveToStorage();
+            renderTagManagerLists();
+            renderAll();
+            showToast(`Đã xóa trạng thái "${st}"!`);
+        }
+
+        function addCustomGenreFromManager() {
+            const input = document.getElementById('newCustomGenreInput');
+            const val = input.value.trim();
+            if (!val) return;
+            if (!customGenres.some(g => g.toLowerCase() === val.toLowerCase())) {
+                customGenres.push(val);
+                saveToStorage();
+                renderTagManagerLists();
+                showToast(`Đã thêm thể loại "${val}"!`);
+            }
+            input.value = '';
+        }
+
+        function removeCustomGenre(g) {
+            customGenres = customGenres.filter(item => item.toLowerCase() !== g.toLowerCase());
+            stories.forEach(s => {
+                if (Array.isArray(s.genres)) {
+                    s.genres = s.genres.filter(item => item.toLowerCase() !== g.toLowerCase());
+                }
+            });
+            selectedGenres = selectedGenres.filter(item => item.toLowerCase() !== g.toLowerCase());
+            saveToStorage();
+            renderTagManagerLists();
+            renderAll();
+            showToast(`Đã xóa thể loại "${g}"!`);
+        }
+
+        // --- EXPORT JSON BACKUP ---
+        function exportData() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(stories, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", `FicVault_Backup_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+            showToast('Đã tải xuống file sao lưu JSON!');
+        }
+
+        // Start app
+        init();
+    </script>
+</body>
+</html>
