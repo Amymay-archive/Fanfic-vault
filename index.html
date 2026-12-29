@@ -27,10 +27,27 @@
         /* Soft Pastel & Custom Wallpaper Themes */
         body {
             background-color: #faf7f2;
-            color: #334155;
+            color: #0f172a;
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
+        }
+        /* Crisp High-Contrast Dark Text on Light/Pastel Themes */
+        body:not(.theme-dark) .text-slate-900,
+        body:not(.theme-dark) .text-slate-800 {
+            color: #020617 !important;
+        }
+        body:not(.theme-dark) .text-slate-700,
+        body:not(.theme-dark) .text-slate-600 {
+            color: #0f172a !important;
+        }
+        body:not(.theme-dark) .text-slate-500,
+        body:not(.theme-dark) .text-slate-400 {
+            color: #1e293b !important;
+        }
+        body:not(.theme-dark) input::placeholder,
+        body:not(.theme-dark) textarea::placeholder {
+            color: #475569 !important;
         }
         body.theme-cream {
             background-color: #faf7f2;
@@ -159,19 +176,48 @@
         body.theme-dark .border-slate-200\/80 {
             border-color: #313c52 !important;
         }
-        body.theme-dark .text-slate-900 { color: #f8fafc !important; }
-        body.theme-dark .text-slate-800 { color: #f1f5f9 !important; }
-        body.theme-dark .text-slate-700 { color: #cbd5e1 !important; }
+        body.theme-dark .text-slate-900,
+        body.theme-dark .text-slate-800,
+        body.theme-dark .text-slate-700 {
+            color: #ffffff !important;
+        }
         body.theme-dark .text-slate-600,
-        body.theme-dark .text-slate-500 { color: #94a3b8 !important; }
+        body.theme-dark .text-slate-500,
+        body.theme-dark .text-slate-400 {
+            color: #f1f5f9 !important;
+        }
         body.theme-dark input,
         body.theme-dark textarea,
-        body.theme-dark select { color: #f1f5f9 !important; }
+        body.theme-dark select {
+            color: #ffffff !important;
+            background-color: #19202e !important;
+            border-color: #3b4761 !important;
+        }
+        body.theme-dark input::placeholder,
+        body.theme-dark textarea::placeholder {
+            color: #cbd5e1 !important;
+        }
         body.theme-dark .bg-pink-50,
+        body.theme-dark .bg-pink-50\/40,
         body.theme-dark .bg-pink-50\/60,
         body.theme-dark .bg-pink-50\/70 { background-color: rgba(236, 72, 153, 0.16) !important; }
         body.theme-dark .text-pink-700,
         body.theme-dark .text-pink-800 { color: #f9a8d4 !important; }
+        body.theme-dark .bg-gradient-to-br.from-pink-50\/90 {
+            background-image: linear-gradient(to bottom right, #1f2636, #161b26, #231d33) !important;
+            border-color: #313c52 !important;
+        }
+        body.theme-dark #wheelSection .text-slate-900 {
+            color: #f8fafc !important;
+        }
+        body.theme-dark #wheelSection .text-slate-500 {
+            color: #cbd5e1 !important;
+        }
+        body.theme-dark #wheelSection button.bg-white {
+            background-color: #293245 !important;
+            color: #f1f5f9 !important;
+            border-color: #3b4761 !important;
+        }
     </style>
 </head>
 <body class="theme-cream text-slate-800 font-sans antialiased selection:bg-pink-100 selection:text-pink-800 min-h-screen flex flex-col transition-colors duration-200">
@@ -217,13 +263,6 @@
                     <span id="wheelBadgeCount" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-100 text-amber-800 font-bold">0</span>
                 </button>
                 <div class="h-5 w-px bg-slate-200 mx-0.5 hidden md:block"></div>
-                <button onclick="openTagManagerModal()" title="Quản lý Couple, Thể loại & Trạng thái" class="p-2 sm:px-3 sm:py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-colors">
-                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
-                    <span class="hidden xl:inline">Nhãn & Couple</span>
-                </button>
-                <button onclick="exportData()" title="Xuất dữ liệu dự phòng JSON" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl text-sm font-medium flex items-center gap-1.5 transition-colors">
-                    <i data-lucide="download" class="w-4 h-4"></i>
-                </button>
                 <button onclick="openStoryModal(null, 'bulk')" title="Thêm nhiều fanfic cùng lúc" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white rounded-xl text-sm font-semibold shadow-xs flex items-center gap-1.5 transition-all">
                     <i data-lucide="list-plus" class="w-4 h-4"></i>
                     <span class="hidden md:inline">Thêm hàng loạt</span>
@@ -232,10 +271,27 @@
                     <i data-lucide="plus" class="w-4 h-4"></i>
                     <span>Thêm fanfic</span>
                 </button>
-                <!-- Three-dots Menu for Theme & Custom Wallpaper -->
-                <button onclick="openThemeModal()" title="Tùy chỉnh giao diện & Hình nền" class="p-2 text-slate-600 hover:text-pink-600 hover:bg-slate-100 rounded-xl transition-colors">
-                    <i data-lucide="more-vertical" class="w-5 h-5"></i>
-                </button>
+                <!-- Three-dots Menu for Nhãn & Couple, Export JSON, Theme & Custom Wallpaper -->
+                <div id="moreMenuWrapper" class="relative">
+                    <button type="button" onclick="toggleMoreMenu(event)" title="Menu tùy chọn" class="p-2 text-slate-600 hover:text-pink-600 hover:bg-slate-100 rounded-xl transition-colors">
+                        <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                    </button>
+                    <div id="moreMenuDropdown" class="hidden absolute right-0 mt-2 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl py-1.5 z-50">
+                        <button type="button" onclick="closeMoreMenu(); openTagManagerModal()" class="w-full text-left px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center gap-2.5 transition-colors">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-500"></i>
+                            <span>Nhãn & Couple</span>
+                        </button>
+                        <button type="button" onclick="closeMoreMenu(); exportData()" class="w-full text-left px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center gap-2.5 transition-colors">
+                            <i data-lucide="download" class="w-4 h-4 text-slate-500"></i>
+                            <span>Xuất dữ liệu (JSON)</span>
+                        </button>
+                        <div class="my-1 border-t border-slate-100"></div>
+                        <button type="button" onclick="closeMoreMenu(); openThemeModal()" class="w-full text-left px-3.5 py-2.5 text-sm font-medium text-slate-700 hover:bg-pink-50 hover:text-pink-700 flex items-center gap-2.5 transition-colors">
+                            <i data-lucide="palette" class="w-4 h-4 text-pink-500"></i>
+                            <span>Giao diện & Hình nền</span>
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -250,71 +306,84 @@
 
         <!-- Filters & Controls -->
         <section class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col gap-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <!-- Status Tabs (Dynamic) -->
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0" id="statusTabs">
+            <div class="flex flex-col gap-3">
+                <!-- Row 1: Status Tabs (Full width, clean horizontal scroll if needed) -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="statusTabs">
                     <!-- Populated by JS -->
                 </div>
 
-                <!-- Score Filter, Sort & View Toggle -->
-                <div class="flex items-center gap-2 ml-auto flex-wrap">
-                    <select id="minRatingSelect" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 outline-none focus:border-pink-500">
-                        <option value="0">⭐ Mọi mức điểm</option>
-                        <option value="9">★ Từ 9.0 trở lên</option>
-                        <option value="8">★ Từ 8.0 trở lên</option>
-                        <option value="7">★ Từ 7.0 trở lên</option>
-                        <option value="5">★ Từ 5.0 trở lên</option>
-                    </select>
+                <!-- Row 2: Score Filter, Sort, View Toggle & Bulk Select (Balanced single row) -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100/80">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <select id="minRatingSelect" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 outline-none focus:border-pink-500">
+                            <option value="0">⭐ Mọi mức điểm</option>
+                            <option value="9">★ Từ 9.0 trở lên</option>
+                            <option value="8">★ Từ 8.0 trở lên</option>
+                            <option value="7">★ Từ 7.0 trở lên</option>
+                            <option value="5">★ Từ 5.0 trở lên</option>
+                        </select>
 
-                    <select id="sortSelect" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 outline-none focus:border-pink-500">
-                        <option value="newest">Mới thêm gần đây</option>
-                        <option value="rating-desc">Điểm đánh giá cao nhất</option>
-                        <option value="title-asc">Tên fanfic (A - Z)</option>
-                    </select>
-
-                    <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/60">
-                        <button onclick="setView('grid')" id="btnViewGrid" class="p-1.5 rounded-lg bg-white text-pink-600 shadow-xs transition-all" title="Dạng thẻ">
-                            <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                        </button>
-                        <button onclick="setView('table')" id="btnViewTable" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all" title="Dạng bảng">
-                            <i data-lucide="table-2" class="w-4 h-4"></i>
-                        </button>
+                        <select id="sortSelect" class="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 outline-none focus:border-pink-500">
+                            <option value="newest">Mới thêm gần đây</option>
+                            <option value="rating-desc">Điểm đánh giá cao nhất</option>
+                            <option value="title-asc">Tên fanfic (A - Z)</option>
+                        </select>
                     </div>
 
-                    <button onclick="toggleBulkSelectMode()" id="btnToggleBulkSelect" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all" title="Chọn nhiều fanfic">
-                        <i data-lucide="check-square" class="w-3.5 h-3.5 text-pink-600"></i>
-                        <span>Chọn nhiều</span>
-                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button onclick="toggleFilterPanel()" id="btnToggleFilters" class="px-3 py-1.5 bg-pink-50 text-pink-700 border border-pink-200/80 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all" title="Ẩn / Hiện bộ lọc Couple & Thể loại">
+                            <i data-lucide="filter" class="w-3.5 h-3.5"></i>
+                            <span>Lọc</span>
+                            <i data-lucide="chevron-up" id="filterToggleChevron" class="w-3.5 h-3.5 transition-transform duration-200"></i>
+                        </button>
+
+                        <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200/60">
+                            <button onclick="setView('grid')" id="btnViewGrid" class="p-1.5 rounded-lg bg-white text-pink-600 shadow-xs transition-all" title="Dạng thẻ">
+                                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="setView('table')" id="btnViewTable" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all" title="Dạng bảng">
+                                <i data-lucide="table-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <button onclick="toggleBulkSelectMode()" id="btnToggleBulkSelect" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all" title="Chọn nhiều fanfic">
+                            <i data-lucide="check-square" class="w-3.5 h-3.5 text-pink-600"></i>
+                            <span>Chọn nhiều</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Couple Filter Bar -->
-            <div class="flex flex-col gap-2 pt-3 border-t border-slate-100">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-pink-600 uppercase tracking-wider flex items-center gap-1">
-                        <i data-lucide="heart" class="w-3.5 h-3.5 fill-pink-500"></i> Lọc Couple:
-                    </span>
-                    <div id="activeFilterSummary" class="flex items-center gap-2"></div>
-                </div>
-                <div class="flex items-center gap-1.5 flex-wrap" id="coupleFilterContainer">
-                    <!-- Populated by JS -->
-                </div>
-            </div>
-
-            <!-- Multi-Select Genre Tags Filter -->
-            <div class="flex flex-col gap-2 pt-3 border-t border-slate-100">
-                <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1">
-                        <i data-lucide="filter" class="w-3.5 h-3.5 text-pink-500"></i> Lọc thể loại:
-                    </span>
-                    <div class="inline-flex bg-slate-100 p-0.5 rounded-lg text-[11px] font-medium">
-                        <button onclick="setFilterMode('AND')" id="btnModeAnd" class="px-2 py-0.5 rounded-md bg-white text-pink-700 shadow-2xs transition-all">Khớp tất cả (VÀ)</button>
-                        <button onclick="setFilterMode('OR')" id="btnModeOr" class="px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-800 transition-all">Bất kỳ (HOẶC)</button>
+            <!-- Collapsible Filters Panel (Couple & Genre) -->
+            <div id="collapsibleFiltersPanel" class="flex flex-col gap-4">
+                <!-- Couple Filter Bar -->
+                <div class="flex flex-col gap-2 pt-3 border-t border-slate-100">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-pink-600 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="heart" class="w-3.5 h-3.5 fill-pink-500"></i> Lọc Couple:
+                        </span>
+                        <div id="activeFilterSummary" class="flex items-center gap-2"></div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-wrap" id="coupleFilterContainer">
+                        <!-- Populated by JS -->
                     </div>
                 </div>
 
-                <div class="flex items-center gap-1.5 flex-wrap" id="genreFilterContainer">
-                    <!-- Populated by JS -->
+                <!-- Multi-Select Genre Tags Filter -->
+                <div class="flex flex-col gap-2 pt-3 border-t border-slate-100">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                            <i data-lucide="filter" class="w-3.5 h-3.5 text-pink-500"></i> Lọc thể loại:
+                        </span>
+                        <div class="inline-flex bg-slate-100 p-0.5 rounded-lg text-[11px] font-medium">
+                            <button onclick="setFilterMode('AND')" id="btnModeAnd" class="px-2 py-0.5 rounded-md bg-white text-pink-700 shadow-2xs transition-all">Khớp tất cả (VÀ)</button>
+                            <button onclick="setFilterMode('OR')" id="btnModeOr" class="px-2 py-0.5 rounded-md text-slate-500 hover:text-slate-800 transition-all">Bất kỳ (HOẶC)</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 flex-wrap" id="genreFilterContainer">
+                        <!-- Populated by JS -->
+                    </div>
                 </div>
             </div>
         </section>
@@ -410,10 +479,10 @@
             <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 gap-3 flex-wrap">
                 <div class="flex items-center gap-3">
                     <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Thêm fanfic</h3>
-                    <!-- Mode Switcher (Hidden when editing an existing story) -->
-                    <div id="addModeSwitch" class="inline-flex bg-slate-200/70 p-0.5 rounded-xl text-xs font-semibold">
-                        <button type="button" id="tabSingleMode" onclick="switchAddMode('single')" class="px-3 py-1 rounded-lg bg-white text-pink-700 shadow-2xs transition-all">Từng fic</button>
-                        <button type="button" id="tabBulkMode" onclick="switchAddMode('bulk')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition-all">Thêm hàng loạt</button>
+                    <!-- Mode Switcher hidden (available directly in header) -->
+                    <div id="addModeSwitch" class="hidden">
+                        <button type="button" id="tabSingleMode" onclick="switchAddMode('single')" class="hidden"></button>
+                        <button type="button" id="tabBulkMode" onclick="switchAddMode('bulk')" class="hidden"></button>
                     </div>
                 </div>
                 <button onclick="closeStoryModal()" class="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg">
@@ -426,23 +495,15 @@
                 <input type="hidden" id="storyId">
                 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Link Đọc at Top (Auto Translate & Fetch Original Name) -->
-                    <div class="sm:col-span-2 bg-pink-50/60 p-3.5 rounded-xl border border-pink-200/70">
-                        <label class="block text-xs font-bold text-pink-700 uppercase tracking-wider mb-1.5 flex items-center justify-between gap-2">
-                            <span>Link đọc (Dán link để tự động dịch tên tiếng Việt & lấy tên gốc)</span>
-                            <span id="linkFetchStatus" class="text-[11px] font-medium text-pink-600 normal-case"></span>
-                        </label>
-                        <div class="flex gap-2">
-                            <input type="url" id="inputLink" oninput="handleLinkAutoDetect()" onpaste="setTimeout(handleLinkAutoDetect, 50)" placeholder="https://archiveofourown.org/works/..." class="flex-1 px-3.5 py-2 bg-white border border-pink-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
-                            <button type="button" onclick="fetchTitleFromLink(true)" class="px-3.5 py-2 bg-pink-600 hover:bg-pink-700 text-white rounded-xl text-xs font-semibold shrink-0 flex items-center gap-1.5 shadow-2xs transition-colors">
-                                <i data-lucide="languages" class="w-3.5 h-3.5"></i> Lấy & Dịch tên
-                            </button>
-                        </div>
+                    <!-- Link Đọc (Normal input) -->
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Link đọc</label>
+                        <input type="url" id="inputLink" placeholder="https://archiveofourown.org/works/..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
                     </div>
 
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tên fanfic (Tiếng Việt) *</label>
-                        <input type="text" id="inputTitle" required placeholder="Tên tiếng Việt (tự dịch từ link)..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Tên fanfic (Tiếng Việt)</label>
+                        <input type="text" id="inputTitle" placeholder="Nhập tên tiếng Việt (không bắt buộc nếu đã có tên gốc)..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all">
                     </div>
 
                     <div class="sm:col-span-2">
@@ -494,15 +555,18 @@
                     </div>
                 </div>
 
-                <!-- Genre Tags Input -->
-                <div>
+                <!-- Genre Tags Input (Notion-style dropdown) -->
+                <div class="relative" id="genreDropdownWrapper">
                     <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Thể loại</label>
-                    <div class="p-2.5 bg-slate-50 focus-within:bg-white border border-slate-200 focus-within:border-pink-500 rounded-xl transition-all">
-                        <div id="selectedFormGenres" class="flex flex-wrap gap-1.5 mb-2"></div>
-                        <input type="text" id="genreTagInput" placeholder="Nhập thể loại rồi nhấn Enter..." class="w-full bg-transparent text-sm outline-none">
+                    <div class="p-2.5 bg-slate-50 focus-within:bg-white border border-slate-200 focus-within:border-pink-500 rounded-xl transition-all cursor-text" onclick="document.getElementById('genreTagInput').focus()">
+                        <div id="selectedFormGenres" class="flex flex-wrap gap-1.5 items-center"></div>
+                        <input type="text" id="genreTagInput" autocomplete="off" placeholder="Chọn hoặc nhập thể loại..." 
+                            onfocus="openGenreDropdown()" oninput="filterGenreDropdown()"
+                            class="w-full bg-transparent text-sm outline-none mt-1">
                     </div>
-                    <div id="quickGenreSuggestions" class="flex flex-wrap gap-1.5 mt-2">
-                        <!-- Quick add pills -->
+                    <!-- Notion-style Dropdown -->
+                    <div id="customGenreDropdown" class="hidden absolute left-0 right-0 mt-1.5 bg-white border border-slate-200 rounded-xl shadow-lg z-30 max-h-56 overflow-y-auto py-1.5">
+                        <!-- Populated by JS -->
                     </div>
                 </div>
 
@@ -511,19 +575,19 @@
                     <textarea id="inputReview" rows="3" placeholder="Tóm tắt nội dung hoặc cảm nhận chung..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all resize-y"></textarea>
                 </div>
 
-                <!-- Pros & Cons Inputs -->
+                <!-- Pros & Cons Inputs (Matching Nội dung styling) -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-emerald-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
-                            <i data-lucide="thumbs-up" class="w-3.5 h-3.5"></i> Điểm tốt
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                            <i data-lucide="thumbs-up" class="w-3.5 h-3.5 text-emerald-500"></i> Điểm tốt
                         </label>
-                        <textarea id="inputPros" rows="3" placeholder="Nhập điểm tốt..." class="w-full px-3.5 py-2.5 bg-emerald-50/40 focus:bg-white border border-emerald-200/80 focus:border-emerald-500 rounded-xl text-sm outline-none transition-all resize-y"></textarea>
+                        <textarea id="inputPros" rows="3" placeholder="Nhập điểm tốt..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all resize-y"></textarea>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-rose-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
-                            <i data-lucide="thumbs-down" class="w-3.5 h-3.5"></i> Điểm xấu
+                        <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+                            <i data-lucide="thumbs-down" class="w-3.5 h-3.5 text-rose-500"></i> Điểm xấu
                         </label>
-                        <textarea id="inputCons" rows="3" placeholder="Nhập điểm xấu..." class="w-full px-3.5 py-2.5 bg-rose-50/40 focus:bg-white border border-rose-200/80 focus:border-rose-500 rounded-xl text-sm outline-none transition-all resize-y"></textarea>
+                        <textarea id="inputCons" rows="3" placeholder="Nhập điểm xấu..." class="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-pink-500 rounded-xl text-sm outline-none transition-all resize-y"></textarea>
                     </div>
                 </div>
             </form>
@@ -894,6 +958,19 @@
             modal.classList.remove('flex');
         }
 
+        function toggleMoreMenu(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('moreMenuDropdown');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+            lucide.createIcons();
+        }
+
+        function closeMoreMenu() {
+            const menu = document.getElementById('moreMenuDropdown');
+            if (menu) menu.classList.add('hidden');
+        }
+
         function selectPresetTheme(themeName) {
             localStorage.removeItem('fanfic_vault_bg_image');
             localStorage.setItem('fanfic_vault_theme', themeName);
@@ -1035,7 +1112,7 @@
 
         function renderScoreBadge(rating) {
             const val = parseFloat(rating);
-            if (!val || isNaN(val)) return '<span class="text-xs text-slate-400">Chưa chấm</span>';
+            if (!val || isNaN(val)) return '<span class="inline-flex items-center justify-center text-slate-400 hover:text-amber-400 transition-colors" title="Chưa chấm điểm"><i data-lucide="star" class="w-4 h-4"></i></span>';
             let color = 'text-amber-600 bg-amber-50 border-amber-200/70';
             if (val >= 8.5) color = 'text-emerald-700 bg-emerald-50 border-emerald-200/70';
             else if (val < 6) color = 'text-rose-700 bg-rose-50 border-rose-200/70';
@@ -1604,6 +1681,25 @@
         }
 
         // --- INTERACTIONS & FILTERS ---
+        let isFilterPanelOpen = true;
+        function toggleFilterPanel() {
+            isFilterPanelOpen = !isFilterPanelOpen;
+            const panel = document.getElementById('collapsibleFiltersPanel');
+            const btn = document.getElementById('btnToggleFilters');
+            const chevron = document.getElementById('filterToggleChevron');
+            if (!panel || !btn) return;
+
+            if (isFilterPanelOpen) {
+                panel.classList.remove('hidden');
+                btn.className = 'px-3 py-1.5 bg-pink-50 text-pink-700 border border-pink-200/80 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all';
+                if (chevron) chevron.classList.remove('rotate-180');
+            } else {
+                panel.classList.add('hidden');
+                btn.className = 'px-3 py-1.5 bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-transparent rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all';
+                if (chevron) chevron.classList.add('rotate-180');
+            }
+        }
+
         function selectStatus(st) {
             selectedStatus = st;
             renderStatusTabs();
@@ -1732,6 +1828,12 @@
             });
 
             document.addEventListener('click', (e) => {
+                const moreMenuWrapper = document.getElementById('moreMenuWrapper');
+                const moreMenuDropdown = document.getElementById('moreMenuDropdown');
+                if (moreMenuWrapper && moreMenuDropdown && !moreMenuDropdown.classList.contains('hidden') && !moreMenuWrapper.contains(e.target)) {
+                    moreMenuDropdown.classList.add('hidden');
+                }
+
                 const searchWrapper = document.getElementById('searchBarWrapper');
                 const searchInputBox = document.getElementById('searchInputBox');
                 if (searchWrapper && searchInputBox && !searchInputBox.classList.contains('hidden') && !searchWrapper.contains(e.target)) {
@@ -1748,26 +1850,12 @@
                 if (coupleWrapper && coupleDropdown && !coupleWrapper.contains(e.target)) {
                     coupleDropdown.classList.add('hidden');
                 }
+                const genreWrapper = document.getElementById('genreDropdownWrapper');
+                const genreDropdown = document.getElementById('customGenreDropdown');
+                if (genreWrapper && genreDropdown && !genreWrapper.contains(e.target)) {
+                    genreDropdown.classList.add('hidden');
+                }
             });
-
-            const mgrCoupleInput = document.getElementById('newCustomCoupleInput');
-            if (mgrCoupleInput) {
-                mgrCoupleInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') { e.preventDefault(); addCustomCoupleFromManager(); }
-                });
-            }
-            const mgrStatusInput = document.getElementById('newCustomStatusInput');
-            if (mgrStatusInput) {
-                mgrStatusInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') { e.preventDefault(); addCustomStatusFromManager(); }
-                });
-            }
-            const mgrGenreInput = document.getElementById('newCustomGenreInput');
-            if (mgrGenreInput) {
-                mgrGenreInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') { e.preventDefault(); addCustomGenreFromManager(); }
-                });
-            }
         }
 
         // --- BULK SELECTION & BATCH ACTIONS ---
@@ -2005,129 +2093,6 @@
             document.getElementById('customStatusDropdown').classList.add('hidden');
         }
 
-        // --- AUTO FETCH & TRANSLATE FANFIC TITLE FROM LINK ---
-        let linkDetectTimer = null;
-        function handleLinkAutoDetect() {
-            clearTimeout(linkDetectTimer);
-            linkDetectTimer = setTimeout(() => {
-                const urlVal = document.getElementById('inputLink').value.trim();
-                if (urlVal && /^https?:\/\/.+\..+/i.test(urlVal)) {
-                    fetchTitleFromLink(false);
-                }
-            }, 400);
-        }
-
-        function extractTitleFromUrlSlug(urlStr) {
-            try {
-                const u = new URL(urlStr);
-                const segments = u.pathname.split('/').filter(Boolean);
-                if (!segments.length) return '';
-                let slug = segments[segments.length - 1];
-                if (/^(chapters?|works?|chap|chuong|c|ep|episode|tap|p|read|doc)[-_\d]*$/i.test(slug) && segments.length > 1) {
-                    slug = segments[segments.length - 2];
-                }
-                slug = slug
-                    .replace(/\.(html|htm|php|aspx)$/i, '')
-                    .replace(/^\d+-/, '')
-                    .replace(/[-_]\d{4,}$/, '')
-                    .replace(/[-_]+/g, ' ')
-                    .trim();
-                if (!slug || /^\d+$/.test(slug)) return '';
-                return slug.replace(/\b\w/g, ch => ch.toUpperCase());
-            } catch (e) {
-                return '';
-            }
-        }
-
-        function cleanFanficPageTitle(rawTitle) {
-            return rawTitle
-                .replace(/\s*-\s*Chapter\s*\d+.*$/i, '')
-                .replace(/\s*-\s*Archive of Our Own.*$/i, '')
-                .replace(/\s*[-|–—•:]\s*(Wattpad|Lofter|Pixiv|Tumblr|FanFiction\.Net|Đọc truyện|Truyện chữ|Wikidich|Wiki Dịch|Tàng Thư Viện).*$/i, '')
-                .trim();
-        }
-
-        async function translateTextToVietnamese(text) {
-            if (!text) return '';
-            const hasVi = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text);
-            if (hasVi) return text;
-            try {
-                const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), 5000);
-                const apiUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=vi&dt=t&q=${encodeURIComponent(text)}`;
-                const res = await fetch(apiUrl, { signal: controller.signal });
-                clearTimeout(timer);
-                if (res.ok) {
-                    const json = await res.json();
-                    if (Array.isArray(json) && Array.isArray(json[0])) {
-                        return json[0].map(part => part[0] || '').join('').trim();
-                    }
-                }
-            } catch (e) {}
-            return text;
-        }
-
-        async function fetchTitleFromLink(forceOverwrite = false) {
-            const urlInput = document.getElementById('inputLink');
-            const titleInput = document.getElementById('inputTitle');
-            const origInput = document.getElementById('inputOriginalTitle');
-            const statusSpan = document.getElementById('linkFetchStatus');
-            const url = urlInput.value.trim();
-
-            if (!url) {
-                if (forceOverwrite) showToast('Vui lòng dán link fanfic trước!');
-                return;
-            }
-
-            if (statusSpan) statusSpan.textContent = '⏳ Đang lấy & dịch tên...';
-
-            let rawOriginal = '';
-
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 5500);
-                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-                const resp = await fetch(proxyUrl, { signal: controller.signal });
-                clearTimeout(timeoutId);
-
-                if (resp.ok) {
-                    const data = await resp.json();
-                    const html = data.contents || '';
-                    const ogMatch = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) ||
-                                    html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:title["']/i);
-                    const titleMatch = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-                    const extracted = (ogMatch ? ogMatch[1] : (titleMatch ? titleMatch[1] : ''))
-                        .replace(/&amp;/g, '&')
-                        .replace(/&quot;/g, '"')
-                        .replace(/&#039;|&#39;/g, "'")
-                        .trim();
-
-                    if (extracted && !/just a moment|attention required|403|404|cloudflare|archive of our own$/i.test(extracted)) {
-                        rawOriginal = cleanFanficPageTitle(extracted);
-                    }
-                }
-            } catch (e) {}
-
-            if (!rawOriginal) {
-                rawOriginal = extractTitleFromUrlSlug(url);
-            }
-
-            if (rawOriginal) {
-                const translatedVi = await translateTextToVietnamese(rawOriginal);
-                if (forceOverwrite || !titleInput.value.trim()) {
-                    titleInput.value = translatedVi || rawOriginal;
-                }
-                if (forceOverwrite || !origInput.value.trim()) {
-                    origInput.value = rawOriginal;
-                }
-                if (statusSpan) statusSpan.textContent = '✅ Đã tự điền tên tiếng Việt & tên gốc';
-                if (forceOverwrite) showToast('Đã lấy và dịch tên fanfic thành công!');
-            } else {
-                if (statusSpan) statusSpan.textContent = '⚠️ Link ẩn tiêu đề, hãy nhập tên thủ công';
-                if (forceOverwrite) showToast('Không đọc được tiêu đề tự động từ link này!');
-            }
-        }
-
         // --- MODAL ADD / EDIT (SINGLE & BULK) ---
         function switchAddMode(mode) {
             const formEl = document.getElementById('storyForm');
@@ -2162,21 +2127,19 @@
         function openStoryModal(id = null, initialMode = 'single') {
             const modal = document.getElementById('storyModal');
             const form = document.getElementById('storyForm');
-            const modeSwitch = document.getElementById('addModeSwitch');
             form.reset();
             document.getElementById('bulkStoriesTextarea').value = '';
             document.getElementById('bulkSharedCouple').value = '';
             document.getElementById('bulkSharedGenres').value = '';
             document.getElementById('customStatusDropdown').classList.add('hidden');
             document.getElementById('customCoupleDropdown').classList.add('hidden');
-            const statusSpan = document.getElementById('linkFetchStatus');
-            if (statusSpan) statusSpan.textContent = '';
+            const genreDd = document.getElementById('customGenreDropdown');
+            if (genreDd) genreDd.classList.add('hidden');
             formGenres = [];
 
             if (id) {
                 const story = stories.find(s => s.id === id);
                 if (!story) return;
-                modeSwitch.classList.add('hidden');
                 switchAddMode('single');
                 document.getElementById('modalTitle').textContent = 'Chỉnh sửa fanfic';
                 document.getElementById('storyId').value = story.id;
@@ -2192,7 +2155,6 @@
                 document.getElementById('inputCons').value = story.cons || '';
                 formGenres = [...(story.genres || [])];
             } else {
-                modeSwitch.classList.remove('hidden');
                 document.getElementById('storyId').value = '';
                 document.getElementById('inputStatus').value = '';
                 switchAddMode(initialMode);
@@ -2233,20 +2195,80 @@
                     <button type="button" onclick="removeFormGenre(${i})" class="hover:opacity-70 font-bold">&times;</button>
                 </span>
             `).join('');
+            const genreDd = document.getElementById('customGenreDropdown');
+            if (genreDd && !genreDd.classList.contains('hidden')) {
+                renderGenreDropdownOptions(document.getElementById('genreTagInput').value || '');
+            }
         }
 
         function renderQuickGenreSuggestions() {
-            const container = document.getElementById('quickGenreSuggestions');
-            const available = getAllUniqueGenres().slice(0, 14);
-            container.innerHTML = `<span class="text-[11px] text-slate-400">Gợi ý:</span>` + available.map(g => `
-                <button type="button" onclick="addFormGenre('${escapeAttr(g)}')" class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 hover:bg-pink-50 hover:text-pink-700 text-slate-600 transition-colors">+ ${escapeHtml(g)}</button>
+            // Kept as a no-op since suggestions are now shown in Notion-style dropdown
+        }
+
+        // --- NOTION-STYLE GENRE DROPDOWN ---
+        function renderGenreDropdownOptions(filterText = '') {
+            const dropdown = document.getElementById('customGenreDropdown');
+            if (!dropdown) return;
+            const q = filterText.toLowerCase().trim();
+            const allGenres = getAllUniqueGenres();
+            const available = allGenres.filter(g => !formGenres.some(fg => fg.toLowerCase() === g.toLowerCase()));
+            const matched = available.filter(g => !q || g.toLowerCase().includes(q));
+
+            let html = `<div class="px-3 py-1 text-[11px] font-medium text-slate-400">Chọn một tùy chọn hoặc tạo mới</div>`;
+
+            html += matched.map(g => `
+                <button type="button" onclick="selectGenreFromDropdown('${escapeAttr(g)}')" class="w-full text-left px-3 py-1.5 hover:bg-slate-100 flex items-center gap-2 transition-colors">
+                    <span class="text-slate-300 text-xs select-none">⋮⋮</span>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium border ${getGenreColorClass(g)}">${escapeHtml(g)}</span>
+                </button>
             `).join('');
+
+            if (q && !allGenres.some(g => g.toLowerCase() === q)) {
+                html += `
+                    <button type="button" onclick="selectGenreFromDropdown('${escapeAttr(filterText.trim())}')" class="w-full text-left px-3 py-2 text-xs text-slate-600 hover:bg-slate-100 flex items-center gap-2 border-t border-slate-100 mt-1">
+                        <span>Tạo</span>
+                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200">${escapeHtml(filterText.trim())}</span>
+                    </button>
+                `;
+            } else if (matched.length === 0 && !q) {
+                html += `<div class="px-3 py-2 text-xs text-slate-400 italic">Đã chọn tất cả thể loại có sẵn</div>`;
+            }
+
+            dropdown.innerHTML = html;
+        }
+
+        function openGenreDropdown() {
+            const val = document.getElementById('genreTagInput').value || '';
+            renderGenreDropdownOptions(val);
+            document.getElementById('customGenreDropdown').classList.remove('hidden');
+        }
+
+        function filterGenreDropdown() {
+            const val = document.getElementById('genreTagInput').value || '';
+            renderGenreDropdownOptions(val);
+            document.getElementById('customGenreDropdown').classList.remove('hidden');
+        }
+
+        function selectGenreFromDropdown(g) {
+            addFormGenre(g);
+            const input = document.getElementById('genreTagInput');
+            input.value = '';
+            input.focus();
+            renderGenreDropdownOptions('');
         }
 
         function saveStoryFromForm() {
             const id = document.getElementById('storyId').value;
             const pendingTag = document.getElementById('genreTagInput').value.trim();
             if (pendingTag) addFormGenre(pendingTag);
+
+            const titleInputVal = document.getElementById('inputTitle').value.trim();
+            const originalTitleVal = document.getElementById('inputOriginalTitle').value.trim();
+
+            if (!titleInputVal && !originalTitleVal) {
+                showToast('Vui lòng nhập ít nhất Tên tiếng Việt hoặc Tên gốc của fic!');
+                return;
+            }
 
             const coupleVal = document.getElementById('inputCouple').value.trim();
             const reviewVal = document.getElementById('inputReview').value.trim();
@@ -2274,8 +2296,8 @@
             const existing = id ? stories.find(s => s.id === id) : null;
             const storyObj = {
                 id: id || 'fic-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                title: document.getElementById('inputTitle').value.trim(),
-                originalTitle: document.getElementById('inputOriginalTitle').value.trim(),
+                title: titleInputVal || originalTitleVal,
+                originalTitle: titleInputVal ? originalTitleVal : '',
                 couple: coupleVal,
                 author: document.getElementById('inputAuthor').value.trim(),
                 status: statusVal,
@@ -2288,8 +2310,6 @@
                 cons: consVal,
                 updatedAt: Date.now()
             };
-
-            if (!storyObj.title) return;
 
             if (id) {
                 const index = stories.findIndex(s => s.id === id);
